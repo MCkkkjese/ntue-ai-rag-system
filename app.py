@@ -114,8 +114,15 @@ def show_answer(a: Answer) -> None:
 # ── 側邊欄：供應商、金鑰、模型 ─────────────────────────
 ENV_FILE = ROOT / ".env"   # 已列在 .gitignore，不會上傳 GitHub
 
+# 公開上架（Hugging Face Spaces 等）時設 RAG_PUBLIC=1：
+#   - 不讀、不寫伺服器上的 .env，訪客的金鑰只留在自己這次的瀏覽
+#   - 對話紀錄只存在訪客自己的瀏覽器（localStorage），伺服器不留
+PUBLIC = os.environ.get("RAG_PUBLIC") == "1"
+
 
 def saved() -> dict:
+    if PUBLIC:
+        return {}
     return dotenv_values(ENV_FILE) if ENV_FILE.exists() else {}
 
 
@@ -139,44 +146,49 @@ def fetch_models(provider: str, api_key: str) -> list[str]:
 env = saved()
 
 
-# ── 使用教學（每次打開網頁會跳出一次）──────────────────────
-@st.dialog("📖 使用教學", width="large")
-def guide() -> None:
-    st.markdown("""
-**這是什麼：** 高防護實驗室（BSL-3 等）的法規問答。回答只根據六份文件
-（台灣規範／指引、加拿大 CBS／CBH、美國 NIH DRM／Desk Guide），每句都附出處。
-
-**開始使用**
-1. 左側 **設定** 選模型供應商（Claude／Gemini／GPT），貼上 API 金鑰，再挑模型。
-   勾「在這台電腦記住金鑰」下次就不用再填。
-2. 在下方輸入框打問題，或點畫面上的範例問題。
-
-**怎麼看回答**
-- 內文的 **[1]、[2]** 是出處；點下面的引用可以看到 **PDF 原頁，引文標成黃色**。
-- 回答下方灰字說明這題走了哪一層：📄 原文層、🗂️ 結構化層（資料庫）、🧭 綜合層（Wiki）。
-- 「檢索到的原文」可以展開，看系統根據哪些段落回答。
-- 找不到依據時會回覆 **「查無依據」** 並說明原因，不會自己編。
-
-**好問的問題**
-- 查某一條：「CBS 3.2.15 規定什麼？」
-- 查數值：「DRM 規定 BSL-3 每小時至少換氣幾次？」
-- 比較：「台灣規範和 CBS 對生物安全櫃的驗證頻率有什麼不同？」
-- 全部列出：「列出台灣規範中所有跟正壓防護衣有關的要求」
-
-**其他功能**
-- 左側 **＋ 新對話** 開始新的對話；**對話紀錄** 點一下就能回到以前的對話（只存在這台電腦）。
-- 左側切到 **📚 Wiki 主題頁** 可以看各主題的跨文件整理。
-- 這份教學隨時可以從左側「📖 使用教學」再打開。
-
-> ⚠️ 本系統是課程專題，回答僅供參考；實際作業請以主管機關公告的最新版本為準。
-""")
-    if st.button("開始使用", type="primary", width="stretch"):
-        st.rerun()
+# ── 點對點導覽：第一次進站自動播放，左側「教學」按鈕可重播 ─────────────
+_tour = st.components.v2.component(
+    "biosafety_tour", js=(ROOT / "src" / "biosafety_rag" / "web_tour.js").read_text(encoding="utf-8"),
+    isolate_styles=False)
+if "tour_run" not in st.session_state:
+    st.session_state.tour_run = 0
 
 
-if "guide_shown" not in st.session_state:
-    st.session_state.guide_shown = True
-    guide()
+def replay_tour() -> None:
+    st.session_state.tour_run += 1
+
+
+# ── 對話紀錄存放處 ───────────────────────────────────
+_LOCAL_JS = """
+export default function(component) {
+    const { data, setStateValue } = component;
+    const KEY = "biosafety_rag_chats";
+    if (data && typeof data.save === "string") {
+        try { localStorage.setItem(KEY, data.save); }
+        catch (e) { console.warn("對話紀錄存不進瀏覽器（空間可能滿了）", e); }
+    } else {
+        // Python 還沒拿到舊紀錄：把瀏覽器裡的紀錄送過去
+        setStateValue("stored", localStorage.getItem(KEY) || "{}");
+    }
+}
+"""
+_local_storage = st.components.v2.component("biosafety_local_chats", js=_LOCAL_JS)
+
+
+def get_store():
+    if not PUBLIC:
+        return chat_store.FileStore()
+    if "browser_store" not in st.session_state:
+        st.session_state.browser_store = chat_store.BrowserStore()
+    bs = st.session_state.browser_store
+    res = _local_storage(data={"save": bs.dump() if bs.loaded else None},
+                         key="local_chats", on_stored_change=lambda: None)
+    if not bs.loaded and res.stored is not None:
+        bs.load_json(res.stored)
+    return bs
+
+
+store = get_store()
 
 if "chat_id" not in st.session_state:
     st.session_state.chat_id = chat_store.new_id()
@@ -186,12 +198,12 @@ if "chat_id" not in st.session_state:
 def open_chat(chat_id: str | None) -> None:
     """切換到某段對話；None 表示開新對話。"""
     st.session_state.chat_id = chat_id or chat_store.new_id()
-    st.session_state.messages = chat_store.load(chat_id) if chat_id else []
+    st.session_state.messages = store.load(chat_id) if chat_id else []
     st.session_state.pop("pending", None)
 
 
 def delete_chat(chat_id: str) -> None:
-    chat_store.delete(chat_id)
+    store.delete(chat_id)
     if chat_id == st.session_state.chat_id:
         open_chat(None)
 
@@ -199,10 +211,10 @@ def delete_chat(chat_id: str) -> None:
 with st.sidebar:
     c1, c2 = st.columns([3, 2])
     c1.button("新對話", icon=":material/add:", type="primary", width="stretch", on_click=open_chat, args=(None,))
-    if c2.button("教學", icon=":material/menu_book:", width="stretch", help="使用教學"):
-        guide()
+    c2.button("教學", icon=":material/menu_book:", width="stretch", help="再看一次操作導覽",
+              on_click=replay_tour)
 
-    chats = chat_store.list_chats()
+    chats = store.list_chats()
     with st.expander(f"🕘 對話紀錄（{len(chats)}）", expanded=True):
         if not chats:
             st.caption("還沒有對話紀錄。")
@@ -232,9 +244,10 @@ with st.sidebar:
         type="password",
         placeholder=info["key_hint"],
         key=f"key_{provider}",  # 每家的金鑰分開記，切換供應商不會互相覆蓋
-        help="沒勾「記住金鑰」時只存在這次瀏覽，重新整理就清掉。",
+        help=("只用在這次瀏覽，不會存到伺服器；重新整理就清掉。" if PUBLIC
+              else "沒勾「記住金鑰」時只存在這次瀏覽，重新整理就清掉。"),
     ).strip()
-    keep = st.checkbox(
+    keep = False if PUBLIC else st.checkbox(
         "在這台電腦記住金鑰",
         value=bool(env.get(info["env"])),
         key=f"keep_{provider}",
@@ -273,7 +286,7 @@ with st.sidebar:
         if model:
             remember(model_var, model)
         st.caption("✓ 已記住，下次打開會自動填入。")
-    elif not keep and env.get(info["env"]):
+    elif not PUBLIC and not keep and env.get(info["env"]):
         remember(info["env"], None)
         remember(f"RAG_MODEL_{provider.upper()}", None)
         st.caption("已從這台電腦刪除這把金鑰。")
@@ -285,6 +298,7 @@ with st.sidebar:
     for d in documents()["documents"]:
         st.markdown(f"- {d['title']}　`{d['authority']}`")
     st.caption("回答只根據這六份文件；找不到依據時會回覆「查無依據」。")
+    _tour(data={"run": st.session_state.tour_run, "public": PUBLIC}, key="tour")
 
 ready = bool(api_key and key_ok and model)
 
@@ -363,5 +377,5 @@ if question and ready:
             msg["error"] = f"模型呼叫失敗：{e}"
         show_message(msg)
         st.session_state.messages.append(msg)
-    chat_store.save(st.session_state.chat_id, st.session_state.messages)
+    store.save(st.session_state.chat_id, st.session_state.messages)
     st.rerun()   # 讓側邊欄的對話紀錄馬上出現這段對話

@@ -3,6 +3,55 @@
 國北教大 人工智慧 期末專題。給高防護實驗室（BSL-3 這類處理高風險病原體的實驗室）人員使用的法規問答系統。
 回答一定要標出 **哪份文件、哪一條、第幾頁**，可以點開看到原文；找不到依據時回覆 **「查無依據」**，不自己編。
 
+## 快速上手
+
+### 🌐 網站
+
+**網址：** 尚未上架（照下面「部署到網路」做完後，把網址填在這裡）
+
+打開網站後會有 **一步一步的導覽**，跟著按「下一步」就會用了。之後想再看，按左上角的「教學」。
+
+### 💬 怎麼用（3 步）
+
+1. **左側選模型供應商**（Claude／Gemini／GPT），**貼上自己的 API 金鑰**。
+   沒有金鑰：[Anthropic](https://console.anthropic.com/)、[Google AI Studio](https://aistudio.google.com/apikey)、[OpenAI](https://platform.openai.com/api-keys) 申請。
+2. **在下方輸入問題**，例如「CBS 3.2.15 規定什麼？」「BSL-3 前室的門要互鎖嗎？」。
+3. **看回答**：[1]、[2] 是出處，點開會看到 PDF 原頁、引文標黃色；找不到依據會回「查無依據」。
+
+左側還有：**新對話**、**對話紀錄**（點一下回到以前的對話）、**📚 Wiki 主題頁**（各主題的跨文件整理）。
+
+### 💻 在自己電腦執行
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt     # 第一次約 10 分鐘
+streamlit run app.py                # 瀏覽器打開 http://localhost:8501
+```
+
+自己電腦上可以勾「在這台電腦記住金鑰」；對話紀錄存在 `data/chats/`。
+
+### 🚀 部署到網路（Hugging Face Spaces，免費）
+
+GitHub Pages 只能放靜態網頁，跑不了這套系統（要在伺服器上執行 Python 和約 4GB 的模型），所以放在 Hugging Face Spaces。
+
+1. 到 [huggingface.co/join](https://huggingface.co/join) 註冊帳號。
+2. 到 [Settings → Access Tokens](https://huggingface.co/settings/tokens) 建一個 **Write** 權限的 token。
+3. 在專案資料夾執行（第一行會要你貼上 token）：
+
+   ```bash
+   .venv/bin/hf auth login
+   .venv/bin/python scripts/deploy_hf.py
+   ```
+
+4. 等 Hugging Face 建置完成（第一次約 15～25 分鐘），網址是
+   `https://huggingface.co/spaces/<你的帳號>/biosafety-rag`。之後改了程式，再執行第 3 步的第二行就會更新。
+
+公開網站的安全設計（`Dockerfile` 裡設定 `RAG_PUBLIC=1`）：
+- 訪客的金鑰只用在當次瀏覽，**不會存到伺服器**；也沒有「記住金鑰」選項。
+- 對話紀錄 **只存在訪客自己的瀏覽器**，伺服器不保留任何人的對話。
+- 你的 `.env`、本機對話紀錄、評測結果都 **不會上傳**。
+
 ## 知識來源
 
 | id | 文件 | 語言 | 效力 | 切法 |
@@ -66,7 +115,7 @@
 ## 網頁介面（`app.py`）
 
 - 像一般聊天機器人：下方輸入問題，回答依序顯示在對話中。
-- 每次打開網頁會跳出 **使用教學**；之後可以從左側「教學」按鈕再打開。
+- 第一次打開會有 **一步一步的導覽**（把每個按鈕框起來說明）；之後可以從左側「教學」按鈕再看一次。
 - 左側 **新對話** 開始新的對話；**對話紀錄** 列出以前的對話，點一下回到該對話、垃圾桶可刪除。
   紀錄存在本機 `data/chats/`（已列在 `.gitignore`，不會上傳 GitHub）。
 - 左側選 **模型供應商**（Anthropic Claude／Google Gemini／OpenAI GPT）、填自己的 API 金鑰，再從清單挑 **模型**。
