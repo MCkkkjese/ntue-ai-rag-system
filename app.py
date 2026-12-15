@@ -307,14 +307,12 @@ if mode.startswith("📚"):
     from biosafety_rag.synthesis.wiki_builder import load_pages
 
     st.title("📚 Wiki 主題頁")
-    st.caption("由 LLM 依六份文件整理的主題頁（綜合層）。標示「尚未審閱」的頁面請對照原文；"
-               "回答問題時 Wiki 只當參考筆記，引用一律來自原文。")
+    st.caption("由 LLM 依六份文件整理的主題頁（綜合層）。回答問題時 Wiki 只當參考筆記，引用一律來自原文。")
     pages = load_pages()
     if not pages:
         st.info("還沒有主題頁。執行 `python scripts/build_wiki.py` 產生。")
         st.stop()
-    labels = [f"{p['topic']}　{'✅ 已審閱' if p['reviewed'] else '⚠️ 尚未審閱'}" for p in pages]
-    i = st.selectbox("主題", range(len(pages)), format_func=lambda k: labels[k])
+    i = st.selectbox("主題", range(len(pages)), format_func=lambda k: pages[k]["topic"])
     st.markdown(pages[i]["body"])
     st.stop()
 
