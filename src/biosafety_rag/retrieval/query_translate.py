@@ -8,7 +8,7 @@ from ..generation.llm import ask_text
 _HAS_ZH = re.compile(r"[一-鿿]")
 
 
-def expand_query(question: str) -> list[str]:
+def expand_query(question: str, api_key: str | None = None) -> list[str]:
     if not _HAS_ZH.search(question):
         return [question]
     try:
@@ -18,6 +18,7 @@ def expand_query(question: str) -> list[str]:
             "Reply with the translation only.\n\n" + question,
             max_tokens=300,
             effort="low",
+            api_key=api_key,
         )
     except Exception as e:  # 沒有 API 金鑰或連不上：退回只用原文搜（向量模型本身是多語言）
         print(f"[query_translate] 翻譯失敗，只用原問題檢索：{type(e).__name__}")

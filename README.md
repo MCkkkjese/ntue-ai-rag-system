@@ -48,6 +48,15 @@
 6. **引用檢查** `verify/citation_check.py`：逐一核對條號、頁碼、引述文字真的在那 5 段裡
 7. **拒答** `verify/refusal.py`：相關程度太低或引用檢查沒過 → 「查無依據」
 
+## 網頁介面（`app.py`）
+
+- 像一般聊天機器人：下方輸入問題，回答依序顯示在對話中。
+- 左側填自己的 Anthropic API 金鑰；金鑰只存在這次瀏覽工作階段，不寫入任何檔案。
+- 回答內文用 [1]、[2] 標註出處；點開每個引用會顯示 **PDF 原頁，並把引述文字標成黃色**。
+- 「檢索到的 5 段原文」可以展開，看系統是根據哪些段落回答的。
+- 查無依據時會說明原因（找不到相關段落／引用核對失敗）。
+- 只在本機開放（`.streamlit/config.toml`），同網路的其他人連不進來。
+
 ## 目錄
 
 ```
@@ -56,6 +65,7 @@ data/raw/          原始 PDF（不進版控）
 data/processed/    pages.jsonl、chunks.jsonl
 data/index/        Chroma、BM25
 data/structured/   biosafety.db
+app.py             網頁聊天介面
 src/biosafety_rag/ 主程式
 scripts/           ingest / build_index / ask / evaluate / build_wiki
 eval/questions.yaml 測試題（依題型分類，每類兩題）
@@ -73,10 +83,11 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 
-# 2. 設定 Claude API 金鑰：複製 .env.example 成 .env 並填入 ANTHROPIC_API_KEY
-cp .env.example .env
+# 2. 開啟網頁聊天介面（瀏覽器打開 http://localhost:8501，在左側填入自己的 API 金鑰）
+streamlit run app.py
 
-# 3. 發問
+# 或用命令列發問：先複製 .env.example 成 .env 並填入 ANTHROPIC_API_KEY
+cp .env.example .env
 python scripts/ask.py "BSL-3 前室的阻隔門需要互鎖嗎？"
 python scripts/evaluate.py       # 跑測試題
 pytest                           # 單元測試

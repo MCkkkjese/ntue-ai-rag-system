@@ -7,3 +7,4 @@ chromadb>=0.5          # 向量資料庫
 anthropic>=1.0         # Claude API（生成）
 python-dotenv>=1.0
 pytest>=8.0
+streamlit>=1.40         # 網頁聊天介面

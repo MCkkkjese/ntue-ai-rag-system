@@ -1,0 +1,7 @@
+[server]
+# 只在本機開放（http://localhost:8501），同網路的其他人連不進來
+address = "localhost"
+port = 8501
+
+[browser]
+gatherUsageStats = false

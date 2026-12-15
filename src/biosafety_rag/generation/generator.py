@@ -19,8 +19,8 @@ def _extract_json(text: str) -> dict:
         return {"answer": text.strip(), "citations": []}
 
 
-def generate(question: str, hits: list[Hit]) -> tuple[str, list[Citation]]:
-    raw = ask_text(build_prompt(question, hits), system=SYSTEM)
+def generate(question: str, hits: list[Hit], api_key: str | None = None) -> tuple[str, list[Citation]]:
+    raw = ask_text(build_prompt(question, hits), system=SYSTEM, api_key=api_key)
     data = _extract_json(raw)
     cites = [
         Citation(

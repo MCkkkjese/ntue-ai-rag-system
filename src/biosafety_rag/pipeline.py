@@ -16,11 +16,12 @@ from .verify.citation_check import check_all
 from .verify.refusal import citations_failed, too_irrelevant
 
 
-def answer(question: str) -> Answer:
+def answer(question: str, api_key: str | None = None) -> Answer:
+    """api_key 不給就用 .env／環境變數裡的金鑰。"""
     refusal_text = settings()["refusal"]["refusal_text"]
 
     # 3. 檢索（有指名文件就只搜那幾份）
-    candidates = retrieve(question, doc_ids=mentioned_docs(question))
+    candidates = retrieve(question, doc_ids=mentioned_docs(question), api_key=api_key)
     # 4. 重排序，留前 5 段
     top = rerank(question, candidates)
 
@@ -30,7 +31,7 @@ def answer(question: str) -> Answer:
 
     # 5. 生成
     try:
-        text, cites = generate(question, top)
+        text, cites = generate(question, top, api_key)
     except ModelRefusal as e:
         return Answer(question, refusal_text, [], top, refused=True, reason=f"model_refusal: {e}")
 
