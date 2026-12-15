@@ -1,0 +1,13 @@
+# 絕對不能進映像檔的東西
+.env
+.env.*
+data/chats/
+eval/results/
+.git/
+.claude/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store

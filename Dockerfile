@@ -1,4 +1,4 @@
-# 公開上架用（Hugging Face Spaces，Docker 類型）。本機開發不需要這個檔。
+# 公開上架用（Google Cloud Run；也可用於 Hugging Face Spaces）。本機開發不需要這個檔。
 FROM python:3.12-slim
 
 # Hugging Face Spaces 用 uid 1000 執行

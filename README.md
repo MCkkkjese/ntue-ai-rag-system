@@ -10,9 +10,9 @@
 
 ### 1. 打開網站
 
-👉 **https://cuisine-governing-fuzzy-glucose.trycloudflare.com**
+👉 **https://biosafety-rag-880734231834.asia-east1.run.app**
 
-<sub>網站由作者電腦提供，電腦開著才連得上；網址每次重開會變，以最新提供的為準。</sub>
+<sub>放在 Google Cloud（台灣機房），24 小時都連得上。太久沒人用會自動休眠，第一次打開請等 1～2 分鐘載入。</sub>
 
 ### 2. 跟著導覽走
 
@@ -36,15 +36,21 @@ pip install -r requirements.txt
 streamlit run app.py          # 打開 http://localhost:8501
 ```
 
-**開放給別人用**（免費公開網址）
+**上架到網路**（Google Cloud Run，偶爾使用幾乎免費）
 
 ```bash
-brew install cloudflared      # 第一次才需要
-bash scripts/start_public.sh  # 畫面會印出公開網址，Ctrl-C 關閉
+bash scripts/deploy_cloudrun.sh   # 改了程式後重新上架，約 10 分鐘
 ```
 
-<sub>公開模式不會讀你電腦上的金鑰，訪客要貼自己的。GitHub Pages 只能放靜態網頁，跑不了這套系統；
-Hugging Face Spaces 可以 24 小時上線（已附 `Dockerfile`、`scripts/deploy_hf.py`），但現在要付費 PRO。</sub>
+**臨時開放**（用自己電腦當主機，電腦要開著）
+
+```bash
+brew install cloudflared          # 第一次才需要
+bash scripts/start_public.sh      # 畫面會印出公開網址，Ctrl-C 關閉
+```
+
+<sub>網站以公開模式執行：不會讀任何人電腦上的金鑰，訪客要貼自己的；`.env` 不會上傳。
+GitHub Pages、Vercel、Firebase Hosting 只能放靜態網頁或小型程式，跑不了 4GB 的搜尋模型。</sub>
 
 ---
 
@@ -59,7 +65,7 @@ Hugging Face Spaces 可以 24 小時上線（已附 `Dockerfile`、`scripts/depl
 | 重新排序 | BAAI/bge-reranker-v2-m3 |
 | 結構化資料 | SQLite |
 | 產生回答 | Claude／Gemini／GPT（使用者自選） |
-| 公開網址 | Cloudflare Tunnel |
+| 網站主機 | Google Cloud Run（Docker） |
 
 ---
 
