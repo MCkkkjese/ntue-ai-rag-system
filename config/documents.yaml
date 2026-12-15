@@ -1,0 +1,63 @@
+# 知識來源：六份公開文件（兩份中文、四份英文）
+# authority 決定檢索時的優先權重：強制 > 採用之標準 > 指引
+# chunker 決定切法：clause = 依條號切（一條一個要求）；section = 依章節標題切（說明文字）
+
+documents:
+  - id: tw_norm
+    title: 實驗室生物安全規範（台灣）
+    file: data/raw/實驗室生物安全規範_110.06.04.pdf
+    lang: zh
+    authority: 強制
+    chunker: clause
+    version: "110.06.04"
+
+  - id: tw_guide
+    title: 實驗室生物安全指引（台灣）
+    file: data/raw/實驗室生物安全指引_110.12.21.pdf
+    lang: zh
+    authority: 指引
+    chunker: clause
+    version: "110.12.21"
+
+  - id: cbs
+    title: Canadian Biosafety Standard, 3rd Edition (CBS)
+    file: data/raw/canadian-biosafety-standard-third-edition.pdf
+    lang: en
+    authority: 採用之標準
+    chunker: clause
+    version: "3rd"
+
+  - id: cbh
+    title: Canadian Biosafety Handbook, 2nd Edition (CBH)
+    file: data/raw/cbh-gcb-eng.pdf
+    lang: en
+    authority: 指引
+    chunker: section
+    version: "2nd"
+
+  - id: drm
+    title: NIH Design Requirements Manual Rev. 2.1 (DRM)
+    file: data/raw/DRM2.108022024.pdf
+    lang: en
+    authority: 採用之標準
+    chunker: section
+    version: "2.1 (2024-08-02)"
+
+  - id: drm_guide
+    title: NIH DRM Desk Guide 1.0
+    file: data/raw/DRMDeskGuide1.0.pdf
+    lang: en
+    authority: 指引
+    chunker: section
+    version: "1.0"
+
+# 文件之間的固定關係（數量少，直接手寫）
+relations:
+  - {from: tw_norm, to: cbs, type: cites}        # 台灣規範引用 CBS
+  - {from: drm_guide, to: drm, type: explains}   # Desk Guide 是 DRM 的說明手冊
+  - {from: cbh, to: cbs, type: explains}         # CBH 是 CBS 的說明手冊
+
+authority_weight:
+  強制: 1.3
+  採用之標準: 1.1
+  指引: 1.0

@@ -1,0 +1,34 @@
+"""生成用的提示詞。"""
+from __future__ import annotations
+
+from ..config import doc_meta
+from ..models import Hit
+
+SYSTEM = """你是高防護實驗室（BSL-3 等）法規問答助理，使用者是實驗室人員。
+規則：
+1. 只能根據 <evidence> 裡的段落回答，不能用你自己的知識補充。
+2. 每一句結論都要附引用：哪份文件（doc_id）、哪一條（clause）、第幾頁（page），
+   以及從該段落「逐字複製」的一小段原文（quote，20～80 字元，不可改寫或翻譯）。
+3. 段落不足以回答時，answer 只寫「查無依據」，citations 留空。寧可不答，也不能答錯。
+4. 用繁體中文回答；英文條文的意思可以翻譯，但 quote 必須保留原文。
+5. 如果不同文件規定不一致，分別列出並註明各自的效力（強制／採用之標準／指引）。
+
+只輸出一個 JSON 物件，格式：
+{"answer": "...", "citations": [{"doc_id": "...", "clause": "...", "page": 12, "quote": "..."}]}"""
+
+
+def format_evidence(hits: list[Hit]) -> str:
+    parts = []
+    for i, h in enumerate(hits, 1):
+        c = h.chunk
+        meta = doc_meta(c.doc_id)
+        pages = f"{c.page_start}" if c.page_start == c.page_end else f"{c.page_start}-{c.page_end}"
+        parts.append(
+            f'<passage n="{i}" doc_id="{c.doc_id}" title="{meta["title"]}" '
+            f'authority="{c.authority}" clause="{c.clause or ""}" page="{pages}">\n{c.text}\n</passage>'
+        )
+    return "<evidence>\n" + "\n".join(parts) + "\n</evidence>"
+
+
+def build_prompt(question: str, hits: list[Hit]) -> str:
+    return f"{format_evidence(hits)}\n\n問題：{question}"

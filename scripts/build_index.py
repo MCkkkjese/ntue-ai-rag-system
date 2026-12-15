@@ -1,0 +1,31 @@
+"""步驟 2：建索引（向量資料庫＋BM25），並建立結構化層的資料表。
+
+    python scripts/build_index.py
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from biosafety_rag.index import keyword_index, vector_store  # noqa: E402
+from biosafety_rag.ingest import load_chunks  # noqa: E402
+from biosafety_rag.structured.db import init_db  # noqa: E402
+from biosafety_rag.structured.extract import load_requirements  # noqa: E402
+
+
+def main() -> None:
+    chunks = load_chunks()
+    print(f"共 {len(chunks):,} 個 chunk")
+    print("建立 BM25 關鍵字索引 ...")
+    keyword_index.build(chunks)
+    print("建立向量索引（第一次會下載 embedding 模型）...")
+    vector_store.build(chunks)
+    print("建立結構化層資料表 ...")
+    init_db()
+    print(f"寫入 {load_requirements():,} 條要求")
+
+
+if __name__ == "__main__":
+    main()

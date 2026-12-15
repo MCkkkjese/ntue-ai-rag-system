@@ -1,0 +1,9 @@
+pymupdf>=1.24          # PDF 解析
+pyyaml>=6.0
+jieba>=0.42            # 中文斷詞（BM25 用）
+rank-bm25>=0.2.2       # 關鍵字檢索
+sentence-transformers>=3.0   # embedding（bge-m3）＋ reranker
+chromadb>=0.5          # 向量資料庫
+anthropic>=1.0         # Claude API（生成）
+python-dotenv>=1.0
+pytest>=8.0

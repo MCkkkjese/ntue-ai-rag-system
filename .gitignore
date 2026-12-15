@@ -1,0 +1,27 @@
+# 原始 PDF 太大（CBH 54MB、DRM 22MB），不進版控；放在 data/raw/ 即可
+data/raw/*
+!data/raw/.gitkeep
+
+# 產生出來的資料，可用 scripts 重建
+data/processed/*
+!data/processed/.gitkeep
+data/index/*
+!data/index/.gitkeep
+data/structured/*
+!data/structured/.gitkeep
+eval/results/*
+!eval/results/.gitkeep
+
+# 金鑰
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# macOS
+.DS_Store

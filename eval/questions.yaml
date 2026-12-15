@@ -1,0 +1,80 @@
+# 測試題清單（講義「想一想」：使用者會問的問題分成哪幾類？每一類各寫兩題）
+# expected：應該被檢索到的段落（doc_id + clause），用來算檢索命中率
+# should_refuse：這題正確的行為是不是「查無依據」
+# 標 TODO 的請自己查原文補上正確答案
+
+questions:
+  # ── 原文層 ──────────────────────────────────────────
+  - id: raw-clause-1
+    type: 查某一條
+    question: CBS 3.2.15 規定前室的阻隔門要怎麼設計？
+    expected: [{doc_id: cbs, clause: "3.2.15"}]
+  - id: raw-clause-2
+    type: 查某一條
+    question: TODO 台灣實驗室生物安全規範某一條的內容是什麼？
+    expected: []
+
+  - id: raw-value-1
+    type: 查數值
+    question: TODO BSL-3 實驗室的換氣次數（ACH）要求是多少？
+    expected: []
+  - id: raw-value-2
+    type: 查數值
+    question: TODO 生物安全櫃的年度檢測頻率是多久一次？
+    expected: []
+
+  - id: raw-compare-1
+    type: 指定文件比較
+    question: TODO 台灣規範和 CBS 對阻隔區域門禁的規定有什麼不同？
+    expected: []
+  - id: raw-compare-2
+    type: 指定文件比較
+    question: TODO DRM 和 Desk Guide 對 BSL-3 前置設計（predesign）的說法一致嗎？
+    expected: []
+
+  - id: raw-refuse-1
+    type: 該拒答
+    question: 本校 2025 年的實驗室預算是多少？
+    should_refuse: true
+  - id: raw-refuse-2
+    type: 該拒答
+    question: TODO 一個六份文件都沒有規定的問題
+    should_refuse: true
+
+  # ── 結構化層 ────────────────────────────────────────
+  - id: st-checklist-1
+    type: 檢核表
+    question: TODO 列出 BSL-3 實驗室啟用前要檢核的項目
+    expected: []
+  - id: st-checklist-2
+    type: 檢核表
+    question: TODO 新進人員進入阻隔區域前要完成哪些訓練？
+    expected: []
+
+  - id: st-listall-1
+    type: 全部列出來
+    question: TODO 台灣規範中所有提到「高壓滅菌器」的條文
+    expected: []
+  - id: st-listall-2
+    type: 全部列出來
+    question: TODO CBS 第 3 章中所有只適用 CL3 以上的要求
+    expected: []
+
+  - id: st-numcmp-1
+    type: 數值比對
+    question: TODO 各文件對室間壓差的數值要求分別是多少？
+    expected: []
+  - id: st-numcmp-2
+    type: 數值比對
+    question: TODO DRM 與 CBS 對排氣 HEPA 過濾器測試的數值要求比較
+    expected: []
+
+  # ── 綜合層 ──────────────────────────────────────────
+  - id: syn-cross-1
+    type: 跨文件整體性
+    question: TODO 從設計、施工到啟用，BSL-3 實驗室各階段要注意什麼？
+    expected: []
+  - id: syn-cross-2
+    type: 跨文件整體性
+    question: TODO 四份英文文件和台灣規範在除汙與廢棄物處理上的整體差異
+    expected: []

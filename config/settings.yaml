@@ -1,0 +1,40 @@
+paths:
+  raw: data/raw
+  processed: data/processed      # pages.jsonl / chunks.jsonl
+  index: data/index              # Chroma 向量庫 + BM25
+  structured: data/structured/biosafety.db
+  wiki: wiki
+
+chunking:
+  max_chars: 1200        # 單一 chunk 上限，超過就在段落邊界再切
+  min_chars: 80          # 太短的併到前一段
+  fixed_size: 800        # 退回固定長度切法時用
+  fixed_overlap: 100
+
+embedding:
+  model: BAAI/bge-m3     # 多語言模型：中文問題也能對到英文內容
+  batch_size: 16
+
+vector_store:
+  backend: chroma        # chroma 或 faiss
+  collection: biosafety
+
+retrieval:
+  keyword_top_k: 30
+  vector_top_k: 30
+  rrf_k: 60              # Reciprocal Rank Fusion 參數
+  per_doc_cap: 10        # 每份文件最多進候選的數量，避免 DRM 整排霸榜
+  translate_query: true  # 中文問題另外翻成英文再搜一次
+
+rerank:
+  model: BAAI/bge-reranker-v2-m3
+  top_n: 5               # 重排序後只留前 5 段
+
+generation:
+  model: claude-opus-5-5
+  max_tokens: 4000
+  effort: medium
+
+refusal:
+  min_rerank_score: 0.30   # 最高分低於此值 → 查無依據
+  refusal_text: 查無依據
