@@ -133,7 +133,4 @@ python scripts/build_index.py    # 建向量／關鍵字索引與資料表（App
 
 ## 待辦
 
-- [ ] 補完 `eval/questions.yaml` 標 TODO 的題目與正確答案
-- [ ] 結構化層：數值參數抽取（`structured/extract.py`）、條文對應關係
-- [ ] 調整拒答門檻 `refusal.min_rerank_score`
-- [ ] 比較固定長度切法與依條號切法的檢索命中率（`ingest.py --method fixed`）
+改進步驟與進度見 [ROADMAP.md](ROADMAP.md)。
