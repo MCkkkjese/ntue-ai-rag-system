@@ -5,7 +5,7 @@ import json
 import re
 
 from ..models import Citation, Hit
-from .llm import ask_text
+from .llm import LLMConfig, ask_text
 from .prompts import SYSTEM, build_prompt
 
 
@@ -19,8 +19,8 @@ def _extract_json(text: str) -> dict:
         return {"answer": text.strip(), "citations": []}
 
 
-def generate(question: str, hits: list[Hit], api_key: str | None = None) -> tuple[str, list[Citation]]:
-    raw = ask_text(build_prompt(question, hits), system=SYSTEM, api_key=api_key)
+def generate(question: str, hits: list[Hit], llm: LLMConfig | None = None) -> tuple[str, list[Citation]]:
+    raw = ask_text(build_prompt(question, hits), system=SYSTEM, llm=llm)
     data = _extract_json(raw)
     cites = [
         Citation(

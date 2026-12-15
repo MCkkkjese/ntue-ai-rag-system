@@ -13,6 +13,7 @@ from ..config import documents, settings
 from ..ingest import load_chunks
 from ..index import keyword_index, vector_store
 from ..models import Chunk, Hit
+from ..generation.llm import LLMConfig
 from .query_translate import expand_query
 
 _chunks: dict[str, Chunk] | None = None
@@ -35,13 +36,13 @@ def rrf_merge(ranked_lists: dict[str, list[tuple[str, float]]], k: int) -> dict[
     return {cid: (s, sorted(found_by[cid])) for cid, s in fused.items()}
 
 
-def retrieve(question: str, doc_ids: list[str] | None = None, api_key: str | None = None) -> list[Hit]:
+def retrieve(question: str, doc_ids: list[str] | None = None, llm: LLMConfig | None = None) -> list[Hit]:
     cfg = settings()["retrieval"]
     weights = documents()["authority_weight"]
     chunks = _chunk_map()
 
     lists: dict[str, list[tuple[str, float]]] = {}
-    for i, q in enumerate(expand_query(question, api_key) if cfg["translate_query"] else [question]):
+    for i, q in enumerate(expand_query(question, llm) if cfg["translate_query"] else [question]):
         lists[f"bm25:{i}"] = keyword_index.search(q, cfg["keyword_top_k"], doc_ids)
         lists[f"vector:{i}"] = vector_store.search(q, cfg["vector_top_k"], doc_ids)
 

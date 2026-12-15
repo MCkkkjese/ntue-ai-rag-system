@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from .config import settings
 from .generation.generator import generate
-from .generation.llm import ModelRefusal
+from .generation.llm import LLMConfig, ModelRefusal
 from .models import Answer
 from .retrieval.hybrid import retrieve
 from .retrieval.reranker import rerank
@@ -16,12 +16,12 @@ from .verify.citation_check import check_all
 from .verify.refusal import citations_failed, too_irrelevant
 
 
-def answer(question: str, api_key: str | None = None) -> Answer:
-    """api_key 不給就用 .env／環境變數裡的金鑰。"""
+def answer(question: str, llm: LLMConfig | None = None) -> Answer:
+    """llm 指定供應商／模型／金鑰；不給就用 settings.yaml 的預設，金鑰從 .env 讀。"""
     refusal_text = settings()["refusal"]["refusal_text"]
 
     # 3. 檢索（有指名文件就只搜那幾份）
-    candidates = retrieve(question, doc_ids=mentioned_docs(question), api_key=api_key)
+    candidates = retrieve(question, doc_ids=mentioned_docs(question), llm=llm)
     # 4. 重排序，留前 5 段
     top = rerank(question, candidates)
 
@@ -31,7 +31,7 @@ def answer(question: str, api_key: str | None = None) -> Answer:
 
     # 5. 生成
     try:
-        text, cites = generate(question, top, api_key)
+        text, cites = generate(question, top, llm)
     except ModelRefusal as e:
         return Answer(question, refusal_text, [], top, refused=True, reason=f"model_refusal: {e}")
 

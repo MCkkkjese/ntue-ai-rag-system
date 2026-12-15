@@ -31,9 +31,13 @@ rerank:
   top_n: 5               # 重排序後只留前 5 段
 
 generation:
-  model: claude-opus-5-5
-  max_tokens: 4000
-  effort: medium
+  provider: anthropic    # anthropic / google / openai（網頁介面可以另外選）
+  models:                # 各供應商的預設模型（網頁介面會列出金鑰能用的全部模型）
+    anthropic: claude-opus-5-5
+    google: gemini-2.5-flash
+    openai: gpt-5
+  max_tokens: 4000       # 只用在 Claude；Gemini／OpenAI 不設上限，避免思考把額度用完
+  effort: medium         # 只用在支援的 Claude 模型
 
 refusal:
   min_rerank_score: 0.30   # 最高分低於此值 → 查無依據

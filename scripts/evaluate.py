@@ -16,20 +16,26 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from biosafety_rag.generation.llm import PROVIDERS, LLMConfig, default_config  # noqa: E402
 from biosafety_rag.pipeline import answer  # noqa: E402
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--type", default=None)
+    ap.add_argument("--provider", choices=list(PROVIDERS), default=None)
+    ap.add_argument("--model", default=None)
     args = ap.parse_args()
+    base = default_config()
+    llm = LLMConfig(provider=args.provider or base.provider,
+                    model=args.model if (args.model or args.provider) else base.model)
 
     qs = yaml.safe_load((ROOT / "eval" / "questions.yaml").read_text(encoding="utf-8"))["questions"]
     qs = [q for q in qs if q.get("question") and (not args.type or q["type"] == args.type)]
 
     results = []
     for q in qs:
-        a = answer(q["question"])
+        a = answer(q["question"], llm=llm)
         got = {(h.chunk.doc_id, h.chunk.clause) for h in a.evidence}
         expect = {(e["doc_id"], e.get("clause")) for e in q.get("expected", [])}
         hit = bool(expect & got) if expect else None
@@ -37,6 +43,7 @@ def main() -> None:
             "id": q["id"], "type": q["type"], "question": q["question"],
             "should_refuse": q.get("should_refuse", False), "refused": a.refused,
             "reason": a.reason, "retrieval_hit": hit, "answer": a.text,
+            "model": f"{llm.provider}/{llm.model}",
         })
         print(f"[{q['id']}] {'拒答' if a.refused else '回答'}  命中={hit}  {q['question']}")
 

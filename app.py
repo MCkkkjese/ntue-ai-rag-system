@@ -2,7 +2,8 @@
 
     .venv/bin/streamlit run app.py
 
-左側填自己的 Anthropic API 金鑰（只存在這次瀏覽工作階段，不寫入檔案），
+左側選模型供應商（Anthropic／Google／OpenAI）、填自己的 API 金鑰、挑模型
+（金鑰只存在這次瀏覽工作階段，不寫入檔案），
 中間像一般聊天機器人一樣發問；每個引用都可以展開，看到 PDF 原頁並標出引文。
 """
 from __future__ import annotations
@@ -15,7 +16,10 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from biosafety_rag.config import doc_meta, documents  # noqa: E402
+from biosafety_rag.config import doc_meta, documents, settings  # noqa: E402
+from biosafety_rag.generation.llm import (  # noqa: E402
+    PROVIDERS, LLMAuthError, LLMConfig, LLMConnectionError, LLMError, LLMRateLimitError, list_models,
+)
 from biosafety_rag.models import Answer  # noqa: E402
 
 st.set_page_config(page_title="生物安全法規問答", page_icon="🧪")
@@ -95,16 +99,51 @@ def show_answer(a: Answer) -> None:
                 st.text(ch.text[:400] + ("…" if len(ch.text) > 400 else ""))
 
 
-# ── 側邊欄 ───────────────────────────────────────────
+# ── 側邊欄：供應商、金鑰、模型 ─────────────────────────
+@st.cache_data(show_spinner="驗證金鑰並讀取模型清單…", ttl=3600)
+def fetch_models(provider: str, api_key: str) -> list[str]:
+    return list_models(provider, api_key)
+
+
 with st.sidebar:
     st.header("設定")
+    provider = st.selectbox(
+        "模型供應商",
+        options=list(PROVIDERS),
+        format_func=lambda p: PROVIDERS[p]["label"],
+        help="用你有金鑰的那一家。檢索部分在本機執行，只有翻譯問題和產生回答會呼叫這家的 API。",
+    )
+    info = PROVIDERS[provider]
     api_key = st.text_input(
-        "Anthropic API 金鑰",
+        "API 金鑰",
         type="password",
-        placeholder="sk-ant-…",
+        placeholder=info["key_hint"],
+        key=f"key_{provider}",  # 每家的金鑰分開記，切換供應商不會互相覆蓋
         help="只存在這次瀏覽工作階段，重新整理頁面就會清掉，不會寫入任何檔案。",
     ).strip()
-    st.caption("還沒有金鑰？到 [console.anthropic.com](https://console.anthropic.com) 申請。")
+    st.caption(f"還沒有金鑰？到 [{info['key_url'].split('/')[2]}]({info['key_url']}) 申請。")
+
+    model, key_ok = None, False
+    if api_key:
+        default_model = settings()["generation"]["models"][provider]
+        try:
+            models = fetch_models(provider, api_key)
+            key_ok = True
+        except LLMAuthError:
+            st.error("金鑰無效，或這把金鑰不屬於所選的供應商。")
+            models = []
+        except LLMError as e:
+            st.warning(f"讀不到模型清單（{e}），可以直接輸入模型名稱。")
+            models, key_ok = [], True
+        if key_ok:
+            options = models or [default_model]
+            model = st.selectbox(
+                "模型",
+                options=options,
+                index=options.index(default_model) if default_model in options else 0,
+                accept_new_options=True,  # 清單裡沒有的也可以自己打
+                help="清單是這把金鑰可以使用的模型；也可以直接輸入模型名稱。",
+            )
 
     if st.button("清除對話", width="stretch"):
         st.session_state.messages = []
@@ -115,6 +154,8 @@ with st.sidebar:
         st.markdown(f"- {d['title']}　`{d['authority']}`")
     st.caption("回答只根據這六份文件；找不到依據時會回覆「查無依據」。")
 
+ready = bool(api_key and key_ok and model)
+
 # ── 對話區 ───────────────────────────────────────────
 st.title("🧪 高防護實驗室法規問答")
 
@@ -123,53 +164,57 @@ if "messages" not in st.session_state:
 
 answer_fn = load_pipeline()
 
+examples = st.empty()
 if not st.session_state.messages:
-    st.markdown("可以問台灣生物安全規範／指引、加拿大 CBS／CBH、美國 NIH DRM 的內容，每句回答都會附上出處。")
-    cols = st.columns(len(EXAMPLES))
-    for col, ex in zip(cols, EXAMPLES):
-        if col.button(ex, width="stretch", disabled=not api_key):
-            st.session_state.pending = ex
+    with examples.container():
+        st.markdown("可以問台灣生物安全規範／指引、加拿大 CBS／CBH、美國 NIH DRM 的內容，每句回答都會附上出處。")
+        cols = st.columns(len(EXAMPLES))
+        for col, ex in zip(cols, EXAMPLES):
+            if col.button(ex, width="stretch", disabled=not ready):
+                st.session_state.pending = ex
+
+
+def show_message(m: dict) -> None:
+    if "error" in m:
+        st.error(m["error"])
+    else:
+        show_answer(m["answer"])
+    if m.get("model"):
+        st.caption(f"由 {m['model']} 回答")
+
 
 for m in st.session_state.messages:
     with st.chat_message(m["role"]):
         if m["role"] == "user":
             st.markdown(m["content"])
-        elif "error" in m:
-            st.error(m["error"])
         else:
-            show_answer(m["answer"])
+            show_message(m)
 
-if not api_key:
-    st.info("請先在左側輸入你的 Anthropic API 金鑰，就可以開始發問。")
+if not ready:
+    st.info("請先在左側選擇模型供應商並輸入 API 金鑰，就可以開始發問。")
 
-typed = st.chat_input("輸入法規問題…", disabled=not api_key)
+typed = st.chat_input("輸入法規問題…", disabled=not ready)
 question = typed or st.session_state.pop("pending", None)
 
-if question and api_key:
+if question and ready:
+    examples.empty()
     st.session_state.messages.append({"role": "user", "content": question})
     with st.chat_message("user"):
         st.markdown(question)
 
     with st.chat_message("assistant"):
-        import anthropic
-
-        msg: dict = {"role": "assistant"}
+        llm = LLMConfig(provider=provider, model=model, api_key=api_key)
+        msg: dict = {"role": "assistant", "model": f"{info['label']} · {model}"}
         try:
             with st.spinner("查詢文件中…"):
-                msg["answer"] = answer_fn(question, api_key=api_key)
-        except anthropic.AuthenticationError:
-            msg["error"] = "API 金鑰無效，請確認左側的金鑰是否正確。"
-        except anthropic.PermissionDeniedError:
-            msg["error"] = "這把金鑰沒有使用此模型的權限。"
-        except anthropic.RateLimitError:
+                msg["answer"] = answer_fn(question, llm=llm)
+        except LLMAuthError:
+            msg["error"] = "API 金鑰無效，或沒有使用這個模型的權限。"
+        except LLMRateLimitError:
             msg["error"] = "請求太頻繁或額度不足，請稍後再試。"
-        except anthropic.APIConnectionError:
-            msg["error"] = "連不上 Anthropic API，請檢查網路。"
-        except anthropic.APIStatusError as e:
-            msg["error"] = f"API 錯誤（{e.status_code}）：{e.message}"
-
-        if "error" in msg:
-            st.error(msg["error"])
-        else:
-            show_answer(msg["answer"])
+        except LLMConnectionError:
+            msg["error"] = "連不上模型供應商，請檢查網路。"
+        except LLMError as e:
+            msg["error"] = f"模型呼叫失敗：{e}"
+        show_message(msg)
         st.session_state.messages.append(msg)

@@ -7,7 +7,7 @@
 from __future__ import annotations
 
 from ..config import path
-from ..generation.llm import ask_text
+from ..generation.llm import LLMConfig, ask_text
 from ..generation.prompts import format_evidence
 from ..retrieval.hybrid import retrieve
 from ..retrieval.reranker import rerank
@@ -18,9 +18,9 @@ WIKI_PROMPT = """根據 <evidence> 為主題「{topic}」寫一頁繁體中文�
 - 最後列出「文件之間不一致或沒有規定」的地方。"""
 
 
-def build_page(topic: str, top_n: int = 15) -> str:
-    hits = rerank(topic, retrieve(topic), top_n=top_n)
-    body = ask_text(format_evidence(hits) + "\n\n" + WIKI_PROMPT.format(topic=topic))
+def build_page(topic: str, top_n: int = 15, llm: LLMConfig | None = None) -> str:
+    hits = rerank(topic, retrieve(topic, llm=llm), top_n=top_n)
+    body = ask_text(format_evidence(hits) + "\n\n" + WIKI_PROMPT.format(topic=topic), llm=llm)
     page = f"---\ntopic: {topic}\nreviewed: false\n---\n\n{body}\n"
     out = path("wiki") / f"{topic}.md"
     out.write_text(page, encoding="utf-8")

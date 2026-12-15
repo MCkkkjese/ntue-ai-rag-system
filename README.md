@@ -44,14 +44,16 @@
 2. **建索引** `index/`：向量（Chroma）＋關鍵字（BM25，中文用 jieba 斷詞）
 3. **檢索** `retrieval/hybrid.py`：兩邊各找一批，用 RRF 合併
 4. **重排序** `retrieval/reranker.py`：cross-encoder 重新排名，只留前 5 段
-5. **生成** `generation/`：交給 Claude，只能根據這 5 段回答
+5. **生成** `generation/`：交給 LLM（Claude／Gemini／GPT 擇一），只能根據這 5 段回答
 6. **引用檢查** `verify/citation_check.py`：逐一核對條號、頁碼、引述文字真的在那 5 段裡
 7. **拒答** `verify/refusal.py`：相關程度太低或引用檢查沒過 → 「查無依據」
 
 ## 網頁介面（`app.py`）
 
 - 像一般聊天機器人：下方輸入問題，回答依序顯示在對話中。
-- 左側填自己的 Anthropic API 金鑰；金鑰只存在這次瀏覽工作階段，不寫入任何檔案。
+- 左側選 **模型供應商**（Anthropic Claude／Google Gemini／OpenAI GPT）、填自己的 API 金鑰，再從清單挑 **模型**。
+  清單是向供應商查到這把金鑰能用的模型，也可以直接輸入模型名稱。金鑰錯誤會在發問前就提示。
+- 金鑰只存在這次瀏覽工作階段，不寫入任何檔案。
 - 回答內文用 [1]、[2] 標註出處；點開每個引用會顯示 **PDF 原頁，並把引述文字標成黃色**。
 - 「檢索到的 5 段原文」可以展開，看系統是根據哪些段落回答的。
 - 查無依據時會說明原因（找不到相關段落／引用核對失敗）。
@@ -83,12 +85,14 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 
-# 2. 開啟網頁聊天介面（瀏覽器打開 http://localhost:8501，在左側填入自己的 API 金鑰）
+# 2. 開啟網頁聊天介面（瀏覽器打開 http://localhost:8501，在左側選供應商、填入自己的 API 金鑰）
 streamlit run app.py
 
-# 或用命令列發問：先複製 .env.example 成 .env 並填入 ANTHROPIC_API_KEY
+# 或用命令列發問：先複製 .env.example 成 .env，填入你有的那一家金鑰
 cp .env.example .env
-python scripts/ask.py "BSL-3 前室的阻隔門需要互鎖嗎？"
+python scripts/ask.py "BSL-3 前室的阻隔門需要互鎖嗎？"                       # 預設供應商（settings.yaml）
+python scripts/ask.py --provider google "生物安全櫃多久要驗證一次？"            # 用 Gemini
+python scripts/ask.py --provider openai --model gpt-5 "CBS 3.2.15 規定什麼？"  # 用 OpenAI
 python scripts/evaluate.py       # 跑測試題
 pytest                           # 單元測試
 ```
