@@ -53,8 +53,16 @@ class LLMConfig:
 
 
 def default_config() -> LLMConfig:
+    """預設供應商／模型：網頁勾「記住金鑰」時存在 .env 的優先，其次是 settings.yaml。"""
+    import os
+
+    _load_env()
     g = settings()["generation"]
-    return LLMConfig(provider=g["provider"], model=g["models"][g["provider"]])
+    provider = os.environ.get("RAG_PROVIDER") or g["provider"]
+    if provider not in PROVIDERS:
+        provider = g["provider"]
+    model = os.environ.get(f"RAG_MODEL_{provider.upper()}") or g["models"][provider]
+    return LLMConfig(provider=provider, model=model)
 
 
 def _load_env() -> None:

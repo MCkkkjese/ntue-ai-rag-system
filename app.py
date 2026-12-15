@@ -3,15 +3,17 @@
     .venv/bin/streamlit run app.py
 
 左側選模型供應商（Anthropic／Google／OpenAI）、填自己的 API 金鑰、挑模型
-（金鑰只存在這次瀏覽工作階段，不寫入檔案），
+（勾「記住金鑰」才會存到本機 .env；.env 已列在 .gitignore，不會上傳 GitHub），
 中間像一般聊天機器人一樣發問；每個引用都可以展開，看到 PDF 原頁並標出引文。
 """
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
 import streamlit as st
+from dotenv import dotenv_values, set_key, unset_key
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
@@ -100,32 +102,66 @@ def show_answer(a: Answer) -> None:
 
 
 # ── 側邊欄：供應商、金鑰、模型 ─────────────────────────
+ENV_FILE = ROOT / ".env"   # 已列在 .gitignore，不會上傳 GitHub
+
+
+def saved() -> dict:
+    return dotenv_values(ENV_FILE) if ENV_FILE.exists() else {}
+
+
+def remember(name: str, value: str | None) -> None:
+    """寫入或刪除 .env 的一個設定；檔案權限設成只有自己能讀。"""
+    if value:
+        if not ENV_FILE.exists():
+            ENV_FILE.touch(mode=0o600)
+        if saved().get(name) != value:
+            set_key(str(ENV_FILE), name, value, quote_mode="never")
+        os.chmod(ENV_FILE, 0o600)
+    elif name in saved():
+        unset_key(str(ENV_FILE), name, quote_mode="never")
+
+
 @st.cache_data(show_spinner="驗證金鑰並讀取模型清單…", ttl=3600)
 def fetch_models(provider: str, api_key: str) -> list[str]:
     return list_models(provider, api_key)
 
 
+env = saved()
+
+
 with st.sidebar:
     st.header("設定")
+    providers = list(PROVIDERS)
     provider = st.selectbox(
         "模型供應商",
-        options=list(PROVIDERS),
+        options=providers,
+        index=providers.index(env["RAG_PROVIDER"]) if env.get("RAG_PROVIDER") in providers else 0,
         format_func=lambda p: PROVIDERS[p]["label"],
         help="用你有金鑰的那一家。檢索部分在本機執行，只有翻譯問題和產生回答會呼叫這家的 API。",
     )
     info = PROVIDERS[provider]
+    if f"key_{provider}" not in st.session_state:          # 有記住的金鑰就預先填好
+        st.session_state[f"key_{provider}"] = env.get(info["env"]) or ""
     api_key = st.text_input(
         "API 金鑰",
         type="password",
         placeholder=info["key_hint"],
         key=f"key_{provider}",  # 每家的金鑰分開記，切換供應商不會互相覆蓋
-        help="只存在這次瀏覽工作階段，重新整理頁面就會清掉，不會寫入任何檔案。",
+        help="沒勾「記住金鑰」時只存在這次瀏覽，重新整理就清掉。",
     ).strip()
+    keep = st.checkbox(
+        "在這台電腦記住金鑰",
+        value=bool(env.get(info["env"])),
+        key=f"keep_{provider}",
+        help="存到專案資料夾的 .env（只有你的帳號能讀，不會上傳 GitHub）。"
+             "命令列的 ask.py、evaluate.py --full 也會用這把金鑰。取消勾選就會刪掉。",
+    )
     st.caption(f"還沒有金鑰？到 [{info['key_url'].split('/')[2]}]({info['key_url']}) 申請。")
 
     model, key_ok = None, False
     if api_key:
-        default_model = settings()["generation"]["models"][provider]
+        model_var = f"RAG_MODEL_{provider.upper()}"
+        default_model = env.get(model_var) or settings()["generation"]["models"][provider]
         try:
             models = fetch_models(provider, api_key)
             key_ok = True
@@ -144,6 +180,18 @@ with st.sidebar:
                 accept_new_options=True,  # 清單裡沒有的也可以自己打
                 help="清單是這把金鑰可以使用的模型；也可以直接輸入模型名稱。",
             )
+
+    # 記住／忘記：只有驗證通過的金鑰才存
+    if keep and api_key and key_ok:
+        remember(info["env"], api_key)
+        remember("RAG_PROVIDER", provider)
+        if model:
+            remember(model_var, model)
+        st.caption("✓ 已記住，下次打開會自動填入。")
+    elif not keep and env.get(info["env"]):
+        remember(info["env"], None)
+        remember(f"RAG_MODEL_{provider.upper()}", None)
+        st.caption("已從這台電腦刪除這把金鑰。")
 
     if st.button("清除對話", width="stretch"):
         st.session_state.messages = []
