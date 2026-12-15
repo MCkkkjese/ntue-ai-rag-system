@@ -22,9 +22,16 @@ class Chunk:
     text: str
     lang: str
     authority: str
+    applies: str | None = None   # 表格讀出來的適用等級／圖表提示，例如「【適用等級】BSL-4…」
 
     def to_dict(self) -> dict:
         return asdict(self)
+
+    @property
+    def search_text(self) -> str:
+        """給檢索、重排序、LLM 看的文字：適用等級那行＋原文。
+        引用核對仍只比對 text（PDF 上真的有的字）。"""
+        return f"{self.applies}\n{self.text}" if self.applies else self.text
 
 
 @dataclass

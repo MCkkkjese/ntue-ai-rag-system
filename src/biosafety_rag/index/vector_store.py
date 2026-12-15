@@ -21,8 +21,8 @@ def build(chunks: list[Chunk], batch: int = 256) -> None:
         part = chunks[i : i + batch]
         col.upsert(
             ids=[c.chunk_id for c in part],
-            embeddings=embed([c.text for c in part]),
-            documents=[c.text for c in part],
+            embeddings=embed([c.search_text for c in part]),
+            documents=[c.search_text for c in part],
             metadatas=[{"doc_id": c.doc_id, "lang": c.lang} for c in part],
         )
 

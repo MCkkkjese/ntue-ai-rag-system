@@ -13,6 +13,9 @@ SYSTEM = """你是高防護實驗室（BSL-3 等）法規問答助理，使用�
 4. answer 內文每句結論後面用 [1]、[2]… 標註，數字對應 citations 陣列的順序（從 1 開始）。
 5. 用繁體中文回答；英文條文的意思可以翻譯，但 quote 必須保留原文。
 6. 如果不同文件規定不一致，分別列出並註明各自的效力（強制／採用之標準／指引）。
+7. 段落開頭若有「【適用等級】」，那是從 PDF 表格讀出的適用等級，回答時要說清楚這條適用哪些等級、
+   不適用哪些等級（例如問 BSL-3，但該條只適用 BSL-4，就要講明）。這行不是原文，quote 不可引用它。
+8. 段落開頭若有「【圖】」，表示該頁附有圖、圖的內容沒有完整文字，答案若跟圖有關，請提醒使用者點開原頁看圖。
 
 只輸出一個 JSON 物件，格式：
 {"answer": "...", "citations": [{"doc_id": "...", "clause": "...", "page": 12, "quote": "..."}]}"""
@@ -26,7 +29,7 @@ def format_evidence(hits: list[Hit]) -> str:
         pages = f"{c.page_start}" if c.page_start == c.page_end else f"{c.page_start}-{c.page_end}"
         parts.append(
             f'<passage n="{i}" doc_id="{c.doc_id}" title="{meta["title"]}" '
-            f'authority="{c.authority}" clause="{c.clause or ""}" page="{pages}">\n{c.text}\n</passage>'
+            f'authority="{c.authority}" clause="{c.clause or ""}" page="{pages}">\n{c.search_text}\n</passage>'
         )
     return "<evidence>\n" + "\n".join(parts) + "\n</evidence>"
 

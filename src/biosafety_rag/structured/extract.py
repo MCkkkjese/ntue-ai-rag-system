@@ -15,7 +15,7 @@ CLAUSE_DOCS = {"tw_norm", "cbs"}
 
 def load_requirements() -> int:
     rows = [
-        (c.doc_id, c.clause, c.heading, c.text, None, c.page_start, c.chunk_id)
+        (c.doc_id, c.clause, c.heading, c.text, c.applies, c.page_start, c.chunk_id)
         for c in load_chunks()
         if c.doc_id in CLAUSE_DOCS and c.clause
     ]

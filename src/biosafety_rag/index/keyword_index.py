@@ -31,7 +31,7 @@ def build(chunks: list[Chunk]) -> None:
 
     ids = [c.chunk_id for c in chunks]
     doc_of = [c.doc_id for c in chunks]
-    bm25 = BM25Okapi([tokenize(c.text) for c in chunks])
+    bm25 = BM25Okapi([tokenize(c.search_text) for c in chunks])
     with (path("index") / _FILE).open("wb") as f:
         pickle.dump({"ids": ids, "doc_of": doc_of, "bm25": bm25}, f)
 

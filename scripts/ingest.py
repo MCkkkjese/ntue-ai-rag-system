@@ -16,6 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from biosafety_rag.config import documents, path  # noqa: E402
 from biosafety_rag.ingest.chunkers import chunk_document  # noqa: E402
 from biosafety_rag.ingest.parse_pdf import parse_all  # noqa: E402
+from biosafety_rag.ingest.table_marks import annotate  # noqa: E402
 
 
 def main() -> None:
@@ -31,6 +32,7 @@ def main() -> None:
     with out.open("w", encoding="utf-8") as f:
         for doc in documents()["documents"]:
             chunks = chunk_document(doc["id"], pages[doc["id"]], args.method)
+            annotate(chunks)   # 表格的適用等級、圖的提示（白板第 7 點）
             for c in chunks:
                 f.write(json.dumps(c.to_dict(), ensure_ascii=False) + "\n")
             lens = [len(c.text) for c in chunks]
