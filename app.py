@@ -73,8 +73,13 @@ def source_label(doc_id: str, clause: str | None, page: int | None) -> str:
     return " · ".join(parts)
 
 
+LAYER_LABEL = {"raw": "📄 原文層", "structured": "🗂️ 結構化層（資料庫）", "synthesis": "🧭 綜合層（Wiki）"}
+
+
 def show_answer(a: Answer) -> None:
     st.markdown(a.text)
+    if getattr(a, "notes", None):
+        st.caption(LAYER_LABEL.get(a.layer, a.layer) + "　｜　" + "；".join(a.notes[1:] or a.notes))
     if a.refused:
         key = (a.reason or "").split(":")[0]
         st.caption(REASONS.get(key, a.reason or ""))
@@ -94,10 +99,14 @@ def show_answer(a: Answer) -> None:
         with st.expander(f"檢索到的 {len(a.evidence)} 段原文（相關度由高到低）"):
             for h in a.evidence:
                 ch = h.chunk
+                tag = {"db": "　`資料庫`", "link": "　`對應條文`"}.get((h.sources or [""])[0], "")
                 st.markdown(
                     f"**{source_label(ch.doc_id, ch.clause, ch.page_start)}** "
-                    f"　相關度 {h.score:.2f}"
+                    f"　相關度 {h.score:.2f}{tag}"
                 )
+                head = "\n".join(x for x in (ch.context, ch.applies) if x)
+                if head:
+                    st.caption(head)
                 st.text(ch.text[:400] + ("…" if len(ch.text) > 400 else ""))
 
 
@@ -196,6 +205,8 @@ with st.sidebar:
     if st.button("清除對話", width="stretch"):
         st.session_state.messages = []
 
+    mode = st.radio("頁面", ["💬 問答", "📚 Wiki 主題頁"], horizontal=True, label_visibility="collapsed")
+
     st.divider()
     st.subheader("知識來源")
     for d in documents()["documents"]:
@@ -203,6 +214,22 @@ with st.sidebar:
     st.caption("回答只根據這六份文件；找不到依據時會回覆「查無依據」。")
 
 ready = bool(api_key and key_ok and model)
+
+# ── Wiki 主題頁（綜合層）────────────────────────────────
+if mode.startswith("📚"):
+    from biosafety_rag.synthesis.wiki_builder import load_pages
+
+    st.title("📚 Wiki 主題頁")
+    st.caption("由 LLM 依六份文件整理的主題頁（綜合層）。標示「尚未審閱」的頁面請對照原文；"
+               "回答問題時 Wiki 只當參考筆記，引用一律來自原文。")
+    pages = load_pages()
+    if not pages:
+        st.info("還沒有主題頁。執行 `python scripts/build_wiki.py` 產生。")
+        st.stop()
+    labels = [f"{p['topic']}　{'✅ 已審閱' if p['reviewed'] else '⚠️ 尚未審閱'}" for p in pages]
+    i = st.selectbox("主題", range(len(pages)), format_func=lambda k: labels[k])
+    st.markdown(pages[i]["body"])
+    st.stop()
 
 # ── 對話區 ───────────────────────────────────────────
 st.title("🧪 高防護實驗室法規問答")

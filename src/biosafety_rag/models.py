@@ -23,6 +23,7 @@ class Chunk:
     lang: str
     authority: str
     applies: str | None = None   # 表格讀出來的適用等級／圖表提示，例如「【適用等級】BSL-4…」
+    context: str | None = None   # 結構樹路徑，例如「【出處】…＞3.3 入口＞3.3.12」
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -31,7 +32,8 @@ class Chunk:
     def search_text(self) -> str:
         """給檢索、重排序、LLM 看的文字：適用等級那行＋原文。
         引用核對仍只比對 text（PDF 上真的有的字）。"""
-        return f"{self.applies}\n{self.text}" if self.applies else self.text
+        head = [x for x in (self.context, self.applies) if x]
+        return "\n".join(head + [self.text])
 
 
 @dataclass
@@ -57,3 +59,5 @@ class Answer:
     evidence: list[Hit]
     refused: bool = False
     reason: str | None = None   # 拒答原因：low_relevance / citation_failed / model_refusal
+    layer: str = "raw"          # 這題走了哪一層：raw 原文層 / structured 結構化層 / synthesis 綜合層
+    notes: list[str] = field(default_factory=list)  # 給使用者看的流程說明（查了資料庫、用了哪頁 Wiki…）

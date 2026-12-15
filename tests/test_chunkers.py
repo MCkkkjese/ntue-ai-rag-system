@@ -36,3 +36,23 @@ def test_router():
     assert route("列出所有 BSL-3 的檢核項目") == "structured"
     assert route("CBS 3.2.15 是什麼？") == "raw"
     assert mentioned_docs("DRM Desk Guide 怎麼說") == ["drm_guide"]
+
+
+def test_router_drm_and_desk_guide():
+    from biosafety_rag.router import mentioned_docs, route
+
+    assert mentioned_docs("DRM 和 Desk Guide 對通風的說法一致嗎？") == ["drm", "drm_guide"]
+    assert mentioned_docs("NIH DRM Desk Guide 怎麼說通風") == ["drm_guide"]
+    assert route("列出台灣規範中所有跟正壓防護衣有關的要求") == "structured"
+    assert route("各文件對門禁的規定整體來說有什麼差異") == "synthesis"
+
+
+def test_two_level_subsection_with_title_on_next_line():
+    from biosafety_rag.ingest.chunkers import section_chunker
+    from biosafety_rag.models import Page
+
+    text = ("CHAPTER 8 – TRAINING PROGRAM\nIntro text about training.\n"
+            "8.1\nTraining Needs and Objectives\nA needs assessment is done.\n"
+            "CHAPTER 8 – TRAINING PROGRAM\n8.2\nTraining Program Content\nContent here.")
+    chunks = section_chunker("cbh", [Page("cbh", 1, text)])
+    assert [c.clause for c in chunks] == ["8", "8.1", "8.2"]

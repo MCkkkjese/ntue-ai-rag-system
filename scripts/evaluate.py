@@ -10,8 +10,9 @@
 
 分數說明：
     候選召回   混合檢索撈到的候選（約 30～60 段）裡，有幾成標準條文 → 看「檢索」有沒有找到
-    前5召回    重排序後留下的前 5 段裡，有幾成標準條文 → 看「真正交給 LLM 的」夠不夠
-    前5命中    前 5 段至少有一條標準條文
+    前5召回    交給 LLM 的證據段落裡，有幾成標準條文 → 看「真正交給 LLM 的」夠不夠
+               （步驟 1、2 時證據固定是前 5 段；步驟 5 起依題型分流，可能加上資料庫與對應條文）
+    前5命中    證據至少有一條標準條文
     拒答正確   該拒答的有拒答、不該拒答的沒拒答
     重點覆蓋   （完整模式）回答涵蓋 must_include 重點的比例
     引用命中   （完整模式）引用的條文至少一條是標準條文
@@ -60,19 +61,25 @@ def pct(xs: list[float]) -> str:
 
 
 def run_retrieval_only(q: dict) -> dict:
+    """走跟正式回答一樣的分流與檢索（含資料庫、文件關係），只是不呼叫 LLM。"""
+    from biosafety_rag.pipeline import gather_evidence
     from biosafety_rag.retrieval.hybrid import retrieve
-    from biosafety_rag.retrieval.reranker import rerank
     from biosafety_rag.router import mentioned_docs
     from biosafety_rag.verify.refusal import too_irrelevant
 
     queries = [q["question"]] + ([q["en"]] if q.get("en") else [])
     cands = retrieve(q["question"], doc_ids=mentioned_docs(q["question"]), queries=queries)
-    top = rerank(q["question"], cands)
+    evidence, _, layer, flow = gather_evidence(q["question"], queries=queries)
+    best = sorted(evidence, key=lambda h: h.score, reverse=True)
     return {
-        "refused": too_irrelevant(top),
+        "refused": too_irrelevant(best),
+        "layer": layer,
+        "flow": flow,
         "cand_recall": recall(q.get("expected", []), [h.chunk for h in cands]),
-        "top_recall": recall(q.get("expected", []), [h.chunk for h in top]),
-        "top": [f"{h.chunk.doc_id} {h.chunk.clause} p{h.chunk.page_start} ({h.score:.2f})" for h in top],
+        "top_recall": recall(q.get("expected", []), [h.chunk for h in evidence]),
+        "n_evidence": len(evidence),
+        "top": [f"{h.chunk.doc_id} {h.chunk.clause} p{h.chunk.page_start} ({h.score:.2f}) {','.join(h.sources)}"
+                for h in evidence],
     }
 
 
@@ -89,6 +96,9 @@ def run_full(q: dict, llm: LLMConfig) -> dict:
     return {
         "refused": a.refused,
         "reason": a.reason,
+        "layer": a.layer,
+        "flow": a.notes,
+        "n_evidence": len(a.evidence),
         "top_recall": recall(expected, [h.chunk for h in a.evidence]),
         "coverage": None if a.refused else coverage(q.get("must_include", []), a.text + " " + cited),
         "cite_hit": cite_hit,
@@ -137,6 +147,7 @@ def main() -> None:
             bits.append(f"重點 {r['coverage']:.0%}")
         if r.get("cite_hit") is not None:
             bits.append(f"引用{'✓' if r['cite_hit'] else '✗'}")
+        bits.append(f"[{ {'raw': '原文', 'structured': '結構', 'synthesis': '綜合'}.get(r.get('layer'), '?') }層 {r.get('n_evidence', '?')}段]")
         print(f"[{q['id']:<15}] " + "  ".join(bits))
 
     # ── 總結：整體 + 各題型 ──

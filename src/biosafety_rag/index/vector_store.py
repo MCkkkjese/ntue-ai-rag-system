@@ -15,6 +15,15 @@ def _collection():
     )
 
 
+def remove_stale(keep_ids: set[str]) -> int:
+    """切法改了之後，刪掉向量庫裡已經不存在的舊段落。"""
+    col = _collection()
+    stale = [i for i in col.get(include=[])["ids"] if i not in keep_ids]
+    for k in range(0, len(stale), 1000):
+        col.delete(ids=stale[k : k + 1000])
+    return len(stale)
+
+
 def build(chunks: list[Chunk], batch: int = 256) -> None:
     col = _collection()
     for i in range(0, len(chunks), batch):

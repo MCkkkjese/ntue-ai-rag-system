@@ -20,6 +20,11 @@ ZH_CHAPTER_RE = re.compile(r"^\s*(第[一二三四五六七八九十百]+[章節
 SECTION_RE = re.compile(r"^\s*(?:Section|Chapter)\s+(\d+(?:\.\d+)*)\s*[:：]?\s*(.*)$", re.I)
 # 說明文件的小節：至少三層編號＋大寫開頭的標題（避免把表格裡的 1.5、12.5 當成標題）
 SUBSECTION_RE = re.compile(r"^\s*(\d+\.\d+\.\d+(?:\.\d+)*)\s+([A-Z][A-Za-z].*)$")
+# 兩層小節（例如 CBH「8.1 Training Needs and Objectives」）：標題開頭大寫、不以句點結尾，
+# 而且章號要和目前所在的章一致，才不會把表格裡的 2.5 之類數字當成小節
+SUBSECTION2_RE = re.compile(r"^\s*(\d+\.\d+)\s+([A-Z][A-Za-z][^.]{2,80})$")
+LONE_NUM_RE = re.compile(r"^\s*\d+\.\d+\s*$")
+TITLE_RE = re.compile(r"^\s*[A-Z][A-Za-z][^.]{2,80}$")
 
 # 頁首頁尾雜訊（每頁重複出現的文字）
 NOISE_RE = re.compile(
@@ -90,8 +95,20 @@ def _make_chunks(doc_id: str, blocks: list[dict]) -> list[Chunk]:
 def _split_by(pattern_list, doc_id: str, pages: list[Page]) -> list[Chunk]:
     blocks: list[dict] = []
     cur = None
-    for page, line in _lines(pages):
-        m = next((r.match(line) for r in pattern_list if r.match(line)), None)
+    lines = list(_lines(pages))
+    for i, (page, line) in enumerate(lines):
+        r_m = next(((r, r.match(line)) for r in pattern_list if r.match(line)), (None, None))
+        r, m = r_m
+        # 小節號單獨一行、標題在下一行（CBH 常見）：「8.1」＋「Training Needs and Objectives」
+        if not m and SUBSECTION2_RE in pattern_list and LONE_NUM_RE.match(line) and i + 1 < len(lines) \
+                and TITLE_RE.match(lines[i + 1][1]):
+            r, m = SUBSECTION2_RE, SUBSECTION2_RE.match(f"{line.strip()} {lines[i + 1][1].strip()}")
+        cur_clause = (cur or {}).get("clause") or ""
+        if m and r is SECTION_RE and cur_clause and (
+                cur_clause == m.group(1) or cur_clause.startswith(m.group(1) + ".")):
+            continue                    # 每頁頁首重複的「CHAPTER 8 – …」，不是新的一章
+        if m and r is SUBSECTION2_RE and cur_clause.split(".")[0] != m.group(1).split(".")[0]:
+            m = None                    # 章號對不上，當成一般內文
         if m:
             if cur:
                 blocks.append(cur)
@@ -111,7 +128,7 @@ def clause_chunker(doc_id: str, pages: list[Page]) -> list[Chunk]:
 
 
 def section_chunker(doc_id: str, pages: list[Page]) -> list[Chunk]:
-    return _split_by([SECTION_RE, SUBSECTION_RE], doc_id, pages)
+    return _split_by([SECTION_RE, SUBSECTION_RE, SUBSECTION2_RE], doc_id, pages)
 
 
 def fixed_chunker(doc_id: str, pages: list[Page]) -> list[Chunk]:

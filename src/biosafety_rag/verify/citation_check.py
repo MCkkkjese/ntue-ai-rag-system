@@ -38,7 +38,9 @@ def check_citation(cite: Citation, evidence: list[Hit]) -> CheckResult:
             continue
         if cite.page is not None and not (c.page_start <= cite.page <= c.page_end):
             return CheckResult(cite, False, f"頁碼 {cite.page} 不在 {c.page_start}-{c.page_end}", c.chunk_id)
-        if cite.clause and c.clause and _norm(cite.clause) != _norm(c.clause):
+        # 依章節切的段落（例如 CBH 8.3）裡面還有小節 8.3.1：引用小節號也算對
+        if cite.clause and c.clause and _norm(cite.clause) != _norm(c.clause) \
+                and not _norm(cite.clause).startswith(_norm(c.clause) + "."):
             return CheckResult(cite, False, f"條號 {cite.clause} 與段落 {c.clause} 不符", c.chunk_id)
         return CheckResult(cite, True, matched_chunk_id=c.chunk_id)
     return CheckResult(cite, False, "引述文字不在任何證據段落中")

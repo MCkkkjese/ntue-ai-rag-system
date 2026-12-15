@@ -1,0 +1,1834 @@
+[
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "1",
+  "to_doc": "drm",
+  "to_clause": "1.2.2",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "1",
+  "to_doc": "drm",
+  "to_clause": "1.2.1",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "1",
+  "to_doc": "drm",
+  "to_clause": "1.3.1",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "1",
+  "to_doc": "drm",
+  "to_clause": "1.15.6",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "3",
+  "to_doc": "drm",
+  "to_clause": "1.2",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "5",
+  "to_doc": "drm",
+  "to_clause": "5.1.1",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "5",
+  "to_doc": "drm",
+  "to_clause": "5.1.3",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "5",
+  "to_doc": "drm",
+  "to_clause": "2.5",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "2.6",
+  "to_doc": "drm",
+  "to_clause": "2.6",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "6",
+  "to_doc": "drm",
+  "to_clause": "6.1.3.1",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "6",
+  "to_doc": "drm",
+  "to_clause": "6.1.11",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "6",
+  "to_doc": "drm",
+  "to_clause": "6.1.14",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "6",
+  "to_doc": "drm",
+  "to_clause": "6.1.18",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "6",
+  "to_doc": "drm",
+  "to_clause": "6.2.1",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "6",
+  "to_doc": "drm",
+  "to_clause": "6.2.3",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "6",
+  "to_doc": "drm",
+  "to_clause": "6.2.5",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "6",
+  "to_doc": "drm",
+  "to_clause": "6.2.4.2",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "6",
+  "to_doc": "drm",
+  "to_clause": "6.2.9",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "6",
+  "to_doc": "drm",
+  "to_clause": "6.2.8",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "6",
+  "to_doc": "drm",
+  "to_clause": "6.2.9.2",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "6",
+  "to_doc": "drm",
+  "to_clause": "6.3.2",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "6.3.3",
+  "to_doc": "drm",
+  "to_clause": "6.3.3",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "6.3.3",
+  "to_doc": "drm",
+  "to_clause": "6.3.2",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "6.3.3",
+  "to_doc": "drm",
+  "to_clause": "6.3.6",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "6.3.3",
+  "to_doc": "drm",
+  "to_clause": "6.3.5",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "6.3.3",
+  "to_doc": "drm",
+  "to_clause": "6.3.7",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "6.3.3",
+  "to_doc": "drm",
+  "to_clause": "6.3.7.1",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "6.3.3",
+  "to_doc": "drm",
+  "to_clause": "6.3.7.4",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "6.3.3",
+  "to_doc": "drm",
+  "to_clause": "6.3.9.2",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "6.3.3",
+  "to_doc": "drm",
+  "to_clause": "6.4.1",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "6.3.3",
+  "to_doc": "drm",
+  "to_clause": "6.3.9.3",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "6.3.3",
+  "to_doc": "drm",
+  "to_clause": "6.3.9.6",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "6.3.3",
+  "to_doc": "drm",
+  "to_clause": "6.4.1.1",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "6.3.3",
+  "to_doc": "drm",
+  "to_clause": "6.5.7",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "6.3.3",
+  "to_doc": "drm",
+  "to_clause": "6.5.5",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "6.6.3",
+  "to_doc": "drm",
+  "to_clause": "6.6.3",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "6.6.3",
+  "to_doc": "drm",
+  "to_clause": "6.6.4",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "6.6.3",
+  "to_doc": "drm",
+  "to_clause": "6.6.18",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "7",
+  "to_doc": "drm",
+  "to_clause": "7.2.5",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "7",
+  "to_doc": "drm",
+  "to_clause": "7.3.4",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "7",
+  "to_doc": "drm",
+  "to_clause": "7.4.2",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "7",
+  "to_doc": "drm",
+  "to_clause": "7.4.7.1",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "7",
+  "to_doc": "drm",
+  "to_clause": "7.5.4",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "7",
+  "to_doc": "drm",
+  "to_clause": "7.5.2.2",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "7",
+  "to_doc": "drm",
+  "to_clause": "7.5.2.1",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "7",
+  "to_doc": "drm",
+  "to_clause": "7.5.5",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "7",
+  "to_doc": "drm",
+  "to_clause": "7.5.5.3",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "7",
+  "to_doc": "drm",
+  "to_clause": "7.5.6",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "7",
+  "to_doc": "drm",
+  "to_clause": "7.6.5",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8",
+  "to_doc": "drm",
+  "to_clause": "8.1.3",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8",
+  "to_doc": "drm",
+  "to_clause": "8.1.3.2",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8",
+  "to_doc": "drm",
+  "to_clause": "8.1.3.4",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8",
+  "to_doc": "drm",
+  "to_clause": "12.2",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.1.5.4",
+  "to_doc": "drm",
+  "to_clause": "8.1.5.4",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.1.7",
+  "to_doc": "drm",
+  "to_clause": "8.1.9",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.1.7",
+  "to_doc": "drm",
+  "to_clause": "8.1.13",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.1.7",
+  "to_doc": "drm",
+  "to_clause": "8.1.8",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.1.7",
+  "to_doc": "drm",
+  "to_clause": "8.1.7",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.1.7",
+  "to_doc": "drm",
+  "to_clause": "8.2.2",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.1.7",
+  "to_doc": "drm",
+  "to_clause": "8.1.14",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.1.7",
+  "to_doc": "drm",
+  "to_clause": "8.2.4",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.1.7",
+  "to_doc": "drm",
+  "to_clause": "8.2.3",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.1.7",
+  "to_doc": "drm",
+  "to_clause": "8.2.5",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.1.7",
+  "to_doc": "drm",
+  "to_clause": "8.2.8",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.1.7",
+  "to_doc": "drm",
+  "to_clause": "8.2.7",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.1.7",
+  "to_doc": "drm",
+  "to_clause": "8.2.9",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.1.7",
+  "to_doc": "drm",
+  "to_clause": "8.2.10",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.1.7",
+  "to_doc": "drm",
+  "to_clause": "8.2.12",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.1.7",
+  "to_doc": "drm",
+  "to_clause": "8.2.13",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.1.7",
+  "to_doc": "drm",
+  "to_clause": "8.2.14",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.2.17",
+  "to_doc": "drm",
+  "to_clause": "8.2.17",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.2.17",
+  "to_doc": "drm",
+  "to_clause": "8.2.18",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.2.17",
+  "to_doc": "drm",
+  "to_clause": "12.1",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.2.20",
+  "to_doc": "drm",
+  "to_clause": "8.2.20",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.2.24",
+  "to_doc": "drm",
+  "to_clause": "8.2.24",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.2.26",
+  "to_doc": "drm",
+  "to_clause": "8.2.26",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "6.4",
+  "to_doc": "drm",
+  "to_clause": "6.4",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "6.4",
+  "to_doc": "drm",
+  "to_clause": "8.3.7",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "6.4",
+  "to_doc": "drm",
+  "to_clause": "8.3.9",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.3.10",
+  "to_doc": "drm",
+  "to_clause": "8.3.10",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.3.10",
+  "to_doc": "drm",
+  "to_clause": "8.3.12",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.3.10",
+  "to_doc": "drm",
+  "to_clause": "8.3.11",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.3.10",
+  "to_doc": "drm",
+  "to_clause": "8.3.16",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.3.10",
+  "to_doc": "drm",
+  "to_clause": "8.4.6",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.3.10",
+  "to_doc": "drm",
+  "to_clause": "8.4.8",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.3.10",
+  "to_doc": "drm",
+  "to_clause": "8.4.7",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.3.10",
+  "to_doc": "drm",
+  "to_clause": "8.4.11",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.3.10",
+  "to_doc": "drm",
+  "to_clause": "8.4.10",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.3.10",
+  "to_doc": "drm",
+  "to_clause": "8.4.13",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.3.10",
+  "to_doc": "drm",
+  "to_clause": "8.4.14",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.3.10",
+  "to_doc": "drm",
+  "to_clause": "8.4.9",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.3.10",
+  "to_doc": "drm",
+  "to_clause": "8.4.15.2",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.4.17",
+  "to_doc": "drm",
+  "to_clause": "8.5.1",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.4.17",
+  "to_doc": "drm",
+  "to_clause": "8.4.21",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.4.17",
+  "to_doc": "drm",
+  "to_clause": "8.4.20",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.4.17",
+  "to_doc": "drm",
+  "to_clause": "8.4.17",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.4.17",
+  "to_doc": "drm",
+  "to_clause": "8.4.22",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.4.17",
+  "to_doc": "drm",
+  "to_clause": "8.4.18",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.4.17",
+  "to_doc": "drm",
+  "to_clause": "8.5.3",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.4.17",
+  "to_doc": "drm",
+  "to_clause": "8.5.2",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.4.17",
+  "to_doc": "drm",
+  "to_clause": "8.6.1",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.4.17",
+  "to_doc": "drm",
+  "to_clause": "8.6.2",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.4.17",
+  "to_doc": "drm",
+  "to_clause": "8.6.3",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.6.4",
+  "to_doc": "drm",
+  "to_clause": "8.6.5",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.6.4",
+  "to_doc": "drm",
+  "to_clause": "8.6.7",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.6.4",
+  "to_doc": "drm",
+  "to_clause": "8.6.6",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.6.4",
+  "to_doc": "drm",
+  "to_clause": "8.6.4",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.6.8",
+  "to_doc": "drm",
+  "to_clause": "8.6.8",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.6.8",
+  "to_doc": "drm",
+  "to_clause": "8.6.9",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.6.10",
+  "to_doc": "drm",
+  "to_clause": "8.6.10",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.6.11.2",
+  "to_doc": "drm",
+  "to_clause": "8.6.11.8",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.6.11.2",
+  "to_doc": "drm",
+  "to_clause": "8.6.12.2",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.6.11.2",
+  "to_doc": "drm",
+  "to_clause": "8.6.13",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.6.11.2",
+  "to_doc": "drm",
+  "to_clause": "8.6.12.3",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.6.11.2",
+  "to_doc": "drm",
+  "to_clause": "8.6.11.7",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.6.11.2",
+  "to_doc": "drm",
+  "to_clause": "8.6.11.2",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.6.11.2",
+  "to_doc": "drm",
+  "to_clause": "8.6.14",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "8.6.11.2",
+  "to_doc": "drm",
+  "to_clause": "8.6.15",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "10",
+  "to_doc": "drm",
+  "to_clause": "10.3",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "11",
+  "to_doc": "drm",
+  "to_clause": "1.13",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "11",
+  "to_doc": "drm",
+  "to_clause": "11.3",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "13.2.3",
+  "to_doc": "drm",
+  "to_clause": "13.3.2",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "13.2.3",
+  "to_doc": "drm",
+  "to_clause": "13.3.3",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "13.2.3",
+  "to_doc": "drm",
+  "to_clause": "13.2.3",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "13.2.3",
+  "to_doc": "drm",
+  "to_clause": "13.2.4",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "13.3.5",
+  "to_doc": "drm",
+  "to_clause": "13.3.8",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "13.3.5",
+  "to_doc": "drm",
+  "to_clause": "13.3.7",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "13.3.5",
+  "to_doc": "drm",
+  "to_clause": "13.3.5",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "13.3.5",
+  "to_doc": "drm",
+  "to_clause": "13.3.12",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "13.3.5",
+  "to_doc": "drm",
+  "to_clause": "13.7.1",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "13.3.5",
+  "to_doc": "drm",
+  "to_clause": "13.8.3",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "13.3.5",
+  "to_doc": "drm",
+  "to_clause": "6.1.7",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "13.3.5",
+  "to_doc": "drm",
+  "to_clause": "13.8.5",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "6.2.1",
+  "to_doc": "drm",
+  "to_clause": "6.2.1",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "6.2.1",
+  "to_doc": "drm",
+  "to_clause": "13.8.7",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "6.2.1",
+  "to_doc": "drm",
+  "to_clause": "13.8.9",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "6.2.1",
+  "to_doc": "drm",
+  "to_clause": "6.2.2",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "6.2.1",
+  "to_doc": "drm",
+  "to_clause": "13.8.8",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "13.8.12",
+  "to_doc": "drm",
+  "to_clause": "13.8.12",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "13.8.12",
+  "to_doc": "drm",
+  "to_clause": "6.2.4.2",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "13.8.14",
+  "to_doc": "drm",
+  "to_clause": "6.2.3",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "13.8.14",
+  "to_doc": "drm",
+  "to_clause": "13.8.14",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "13.8.14",
+  "to_doc": "drm",
+  "to_clause": "6.1.22",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "13.8.14",
+  "to_doc": "drm",
+  "to_clause": "6.2.7",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "13.8.14",
+  "to_doc": "drm",
+  "to_clause": "13.8.16",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "13.8.14",
+  "to_doc": "drm",
+  "to_clause": "13.8.15",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "13.8.17",
+  "to_doc": "drm",
+  "to_clause": "13.8.23",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "13.8.17",
+  "to_doc": "drm",
+  "to_clause": "13.8.17",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "13.9",
+  "to_doc": "drm",
+  "to_clause": "13.9",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "13.9",
+  "to_doc": "drm",
+  "to_clause": "13.9.2",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "13.9",
+  "to_doc": "drm",
+  "to_clause": "13.9.4",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "13.9",
+  "to_doc": "drm",
+  "to_clause": "13.9.5",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "13.9",
+  "to_doc": "drm",
+  "to_clause": "13.9.14",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "13.10.1",
+  "to_doc": "drm",
+  "to_clause": "13.10.1",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "13.10.1",
+  "to_doc": "drm",
+  "to_clause": "13.10.2",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "13.10.1",
+  "to_doc": "drm",
+  "to_clause": "13.10.3",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "13.10.6",
+  "to_doc": "drm",
+  "to_clause": "13.10.7",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "13.10.6",
+  "to_doc": "drm",
+  "to_clause": "13.10.6",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "13.10.6",
+  "to_doc": "drm",
+  "to_clause": "13.10.10",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "13.10.6",
+  "to_doc": "drm",
+  "to_clause": "13.10.9",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "13.10.6",
+  "to_doc": "drm",
+  "to_clause": "13.10.8",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "13.10.6",
+  "to_doc": "drm",
+  "to_clause": "10.3.1",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "13.12.3",
+  "to_doc": "drm",
+  "to_clause": "13.12.3",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "13.12.4",
+  "to_doc": "drm",
+  "to_clause": "13.12.4",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "13.12.4",
+  "to_doc": "drm",
+  "to_clause": "13.15.2",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "13.12.4",
+  "to_doc": "drm",
+  "to_clause": "13.15.0",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "13.12.4",
+  "to_doc": "drm",
+  "to_clause": "13.15.3",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "13.12.4",
+  "to_doc": "drm",
+  "to_clause": "13.15.4",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "13.12.4",
+  "to_doc": "drm",
+  "to_clause": "13.15.1",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "13.12.4",
+  "to_doc": "drm",
+  "to_clause": "13.16.1",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "13.12.4",
+  "to_doc": "drm",
+  "to_clause": "13.15.8",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "13.12.4",
+  "to_doc": "drm",
+  "to_clause": "13.16.2",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "13.12.4",
+  "to_doc": "drm",
+  "to_clause": "13.16.3",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "13.12.4",
+  "to_doc": "drm",
+  "to_clause": "13.18.0",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "13.12.4",
+  "to_doc": "drm",
+  "to_clause": "13.20.8",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "drm_guide",
+  "from_clause": "13.12.4",
+  "to_doc": "drm",
+  "to_clause": "13.20.9",
+  "relation": "explains",
+  "note": "Desk Guide 摘要"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "2.7.1",
+  "to_doc": "cbs",
+  "to_clause": "1.3.6",
+  "relation": "equivalent",
+  "note": "向量相似度 0.74"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "2.7.3",
+  "to_doc": "cbs",
+  "to_clause": "1.3.2",
+  "relation": "equivalent",
+  "note": "向量相似度 0.73"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "2.7.5",
+  "to_doc": "cbs",
+  "to_clause": "1.4.1",
+  "relation": "equivalent",
+  "note": "向量相似度 0.76"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "3.2.1",
+  "to_doc": "cbs",
+  "to_clause": "3.1.1",
+  "relation": "equivalent",
+  "note": "向量相似度 0.73"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "3.2.8",
+  "to_doc": "cbs",
+  "to_clause": "3.1.5",
+  "relation": "equivalent",
+  "note": "向量相似度 0.75"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "3.3.2",
+  "to_doc": "cbs",
+  "to_clause": "3.2.2",
+  "relation": "equivalent",
+  "note": "向量相似度 0.72"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "3.3.5",
+  "to_doc": "cbs",
+  "to_clause": "3.2.7",
+  "relation": "equivalent",
+  "note": "向量相似度 0.72"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "3.3.8",
+  "to_doc": "cbs",
+  "to_clause": "3.2.10",
+  "relation": "equivalent",
+  "note": "向量相似度 0.77"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "3.3.12",
+  "to_doc": "cbs",
+  "to_clause": "3.2.15",
+  "relation": "equivalent",
+  "note": "向量相似度 0.74"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "3.3.13",
+  "to_doc": "cbs",
+  "to_clause": "3.2.16",
+  "relation": "equivalent",
+  "note": "向量相似度 0.75"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "3.4.1",
+  "to_doc": "cbs",
+  "to_clause": "3.3.1",
+  "relation": "equivalent",
+  "note": "向量相似度 0.77"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "3.5.5",
+  "to_doc": "cbs",
+  "to_clause": "3.4.5",
+  "relation": "equivalent",
+  "note": "向量相似度 0.75"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "3.5.10",
+  "to_doc": "cbs",
+  "to_clause": "3.4.9",
+  "relation": "equivalent",
+  "note": "向量相似度 0.77"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "3.5.13",
+  "to_doc": "cbs",
+  "to_clause": "3.4.12",
+  "relation": "equivalent",
+  "note": "向量相似度 0.77"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "3.6.9",
+  "to_doc": "cbs",
+  "to_clause": "3.5.7",
+  "relation": "equivalent",
+  "note": "向量相似度 0.73"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "3.6.19",
+  "to_doc": "cbs",
+  "to_clause": "3.5.15",
+  "relation": "equivalent",
+  "note": "向量相似度 0.79"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "3.7.9",
+  "to_doc": "cbs",
+  "to_clause": "3.6.4",
+  "relation": "equivalent",
+  "note": "向量相似度 0.75"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "3.8.5",
+  "to_doc": "cbs",
+  "to_clause": "3.7.2",
+  "relation": "equivalent",
+  "note": "向量相似度 0.73"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "4.1.1",
+  "to_doc": "cbs",
+  "to_clause": "4.1.1",
+  "relation": "equivalent",
+  "note": "向量相似度 0.75"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "4.1.4",
+  "to_doc": "cbs",
+  "to_clause": "4.1.5",
+  "relation": "equivalent",
+  "note": "向量相似度 0.72"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "4.1.5",
+  "to_doc": "cbs",
+  "to_clause": "4.1.4",
+  "relation": "equivalent",
+  "note": "向量相似度 0.75"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "4.1.14",
+  "to_doc": "cbs",
+  "to_clause": "4.5.1",
+  "relation": "equivalent",
+  "note": "向量相似度 0.74"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "4.3.1",
+  "to_doc": "cbs",
+  "to_clause": "4.2.2",
+  "relation": "equivalent",
+  "note": "向量相似度 0.75"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "4.3.6",
+  "to_doc": "cbs",
+  "to_clause": "4.2.3",
+  "relation": "equivalent",
+  "note": "向量相似度 0.76"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "4.4.1",
+  "to_doc": "cbs",
+  "to_clause": "4.4.13",
+  "relation": "equivalent",
+  "note": "向量相似度 0.75"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "4.5.1",
+  "to_doc": "cbs",
+  "to_clause": "4.4.1",
+  "relation": "equivalent",
+  "note": "向量相似度 0.73"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "4.5.4",
+  "to_doc": "cbs",
+  "to_clause": "4.4.4",
+  "relation": "equivalent",
+  "note": "向量相似度 0.76"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "4.5.5",
+  "to_doc": "cbs",
+  "to_clause": "4.4.5",
+  "relation": "equivalent",
+  "note": "向量相似度 0.73"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "4.5.7",
+  "to_doc": "cbs",
+  "to_clause": "4.4.7",
+  "relation": "equivalent",
+  "note": "向量相似度 0.74"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "4.5.8",
+  "to_doc": "cbs",
+  "to_clause": "4.4.8",
+  "relation": "equivalent",
+  "note": "向量相似度 0.75"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "4.5.9",
+  "to_doc": "cbs",
+  "to_clause": "4.4.9",
+  "relation": "equivalent",
+  "note": "向量相似度 0.79"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "4.5.10",
+  "to_doc": "cbs",
+  "to_clause": "4.4.10",
+  "relation": "equivalent",
+  "note": "向量相似度 0.77"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "4.5.12",
+  "to_doc": "cbs",
+  "to_clause": "4.5.12",
+  "relation": "equivalent",
+  "note": "向量相似度 0.76"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "4.5.14",
+  "to_doc": "cbs",
+  "to_clause": "4.4.23",
+  "relation": "equivalent",
+  "note": "向量相似度 0.72"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "4.5.16",
+  "to_doc": "cbs",
+  "to_clause": "4.4.22",
+  "relation": "equivalent",
+  "note": "向量相似度 0.75"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "4.6.1",
+  "to_doc": "cbs",
+  "to_clause": "4.5.4",
+  "relation": "equivalent",
+  "note": "向量相似度 0.76"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "4.6.2",
+  "to_doc": "cbs",
+  "to_clause": "4.5.5",
+  "relation": "equivalent",
+  "note": "向量相似度 0.75"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "4.6.9",
+  "to_doc": "cbs",
+  "to_clause": "4.5.6",
+  "relation": "equivalent",
+  "note": "向量相似度 0.75"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "4.6.21",
+  "to_doc": "cbs",
+  "to_clause": "4.5.14",
+  "relation": "equivalent",
+  "note": "向量相似度 0.73"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "4.6.26",
+  "to_doc": "cbs",
+  "to_clause": "4.4.20",
+  "relation": "equivalent",
+  "note": "向量相似度 0.74"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "4.7.6",
+  "to_doc": "cbs",
+  "to_clause": "4.6.5",
+  "relation": "equivalent",
+  "note": "向量相似度 0.73"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "4.8.8",
+  "to_doc": "cbs",
+  "to_clause": "4.7.7",
+  "relation": "equivalent",
+  "note": "向量相似度 0.75"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "4.9.6",
+  "to_doc": "cbs",
+  "to_clause": "4.8.9",
+  "relation": "equivalent",
+  "note": "向量相似度 0.76"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "4.9.7",
+  "to_doc": "cbs",
+  "to_clause": "4.8.10",
+  "relation": "equivalent",
+  "note": "向量相似度 0.74"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "4.10.3",
+  "to_doc": "cbs",
+  "to_clause": "4.9.6",
+  "relation": "equivalent",
+  "note": "向量相似度 0.74"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "4.10.6",
+  "to_doc": "cbs",
+  "to_clause": "4.9.8",
+  "relation": "equivalent",
+  "note": "向量相似度 0.74"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "4.10.7",
+  "to_doc": "cbs",
+  "to_clause": "4.9.10",
+  "relation": "equivalent",
+  "note": "向量相似度 0.74"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "4.10.10",
+  "to_doc": "cbs",
+  "to_clause": "4.9.2",
+  "relation": "equivalent",
+  "note": "向量相似度 0.77"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "5.1.7",
+  "to_doc": "cbs",
+  "to_clause": "5.1.1",
+  "relation": "equivalent",
+  "note": "向量相似度 0.74"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "5.1.3",
+  "to_doc": "cbs",
+  "to_clause": "5.1.3",
+  "relation": "equivalent",
+  "note": "向量相似度 0.77"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "5.1.6",
+  "to_doc": "cbs",
+  "to_clause": "5.1.7",
+  "relation": "equivalent",
+  "note": "向量相似度 0.77"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "5.2.8",
+  "to_doc": "cbs",
+  "to_clause": "5.2.11",
+  "relation": "equivalent",
+  "note": "向量相似度 0.78"
+ },
+ {
+  "from_doc": "tw_norm",
+  "from_clause": "5.2.13",
+  "to_doc": "cbs",
+  "to_clause": "5.2.16",
+  "relation": "equivalent",
+  "note": "向量相似度 0.76"
+ }
+]

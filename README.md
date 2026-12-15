@@ -36,16 +36,31 @@
 | 結構化層 | 要求清單、數值參數、條文對應關係（SQLite） | 檢核表、「全部列出來」、數值比對 | `structured/` |
 | 綜合層 | LLM 整理、人可以審閱的主題頁面（LLM Wiki） | 跨文件、跨階段的整體性問題 | `synthesis/` `wiki/` |
 
-`router.py` 依題型決定先走哪一層。
+`router.py` 依題型決定先走哪一層，`pipeline.gather_evidence` 依層收集證據：
+
+| 題型 | 怎麼找證據 |
+|------|-----------|
+| 查某一條、查數值、該拒答 | 原文層前 5 段 |
+| 檢核表、全部列出、數值比對 | 前 8 段 ＋ 資料庫撈出所有符合的條文（requirements）與數值參數（parameters） |
+| 跨文件、整體性 | 前 8 段 ＋ 對應的 Wiki 主題頁（只當參考筆記，不能當引用） |
+| 問題指名兩份以上文件 | 每份文件至少 2 段 |
+| 任何題型 | 證據中的條文若有對應關係（台灣規範 ↔ CBS、Desk Guide → DRM），一起帶出對應條文 |
+
+結構化層資料（`python scripts/build_structured.py` 產生，可人工修改 JSON 後用 `--reload` 重新載入）：
+- `requirements`：台灣規範、CBS 每一條要求與適用等級，1,155 列
+- `parameters`：LLM 抽出的數值參數 165 筆（引述須能在原文逐字找到才收）→ `data/structured/parameters.json`
+- `clause_links`：條文對應 229 筆 → `data/structured/clause_links.json`
+
+綜合層：`python scripts/build_wiki.py` 產生 7 個主題頁到 `wiki/`，網頁側邊欄可切到「📚 Wiki 主題頁」瀏覽。
 
 ## 標準 RAG 流程（`pipeline.py`）
 
 1. **切塊** `ingest/chunkers.py`
 2. **建索引** `index/`：向量（Chroma）＋關鍵字（BM25，中文用 jieba 斷詞）
 3. **檢索** `retrieval/hybrid.py`：兩邊各找一批，用 RRF 合併
-4. **重排序** `retrieval/reranker.py`：cross-encoder 重新排名，只留前 5 段
-5. **生成** `generation/`：交給 LLM（Claude／Gemini／GPT 擇一），只能根據這 5 段回答
-6. **引用檢查** `verify/citation_check.py`：逐一核對條號、頁碼、引述文字真的在那 5 段裡
+4. **重排序** `retrieval/reranker.py`：cross-encoder 重新排名，依題型留 5～8 段，再補資料庫／對應條文（見上表）
+5. **生成** `generation/`：交給 LLM（Claude／Gemini／GPT 擇一），只能根據這些段落回答
+6. **引用檢查** `verify/citation_check.py`：逐一核對條號、頁碼、引述文字真的在證據段落裡
 7. **拒答** `verify/refusal.py`：相關程度太低或引用檢查沒過 → 「查無依據」
 
 ## 網頁介面（`app.py`）
@@ -55,7 +70,8 @@
   清單是向供應商查到這把金鑰能用的模型，也可以直接輸入模型名稱。金鑰錯誤會在發問前就提示。
 - 預設金鑰只存在這次瀏覽；勾「在這台電腦記住金鑰」會存到本機 `.env`（權限只有自己可讀、已列在 `.gitignore`，不會上傳 GitHub），下次打開自動填入，命令列的 `ask.py`、`evaluate.py --full` 也會沿用同一把金鑰和模型。取消勾選就刪除。
 - 回答內文用 [1]、[2] 標註出處；點開每個引用會顯示 **PDF 原頁，並把引述文字標成黃色**。
-- 「檢索到的 5 段原文」可以展開，看系統是根據哪些段落回答的。
+- 每個回答下方顯示這題走了哪一層（原文層／結構化層／綜合層）、補了哪些資料。
+- 「檢索到的原文」可以展開，看系統是根據哪些段落回答的。
 - 查無依據時會說明原因（找不到相關段落／引用核對失敗）。
 - 只在本機開放（`.streamlit/config.toml`），同網路的其他人連不進來。
 
@@ -66,11 +82,12 @@ config/            settings.yaml（參數）、documents.yaml（六份文件與�
 data/raw/          原始 PDF（不進版控）
 data/processed/    pages.jsonl、chunks.jsonl
 data/index/        Chroma、BM25
-data/structured/   biosafety.db
+data/structured/   biosafety.db、parameters.json、clause_links.json
 app.py             網頁聊天介面
 src/biosafety_rag/ 主程式
-scripts/           ingest / build_index / ask / evaluate / build_wiki
-eval/questions.yaml 測試題（依題型分類，每類兩題）
+scripts/           ingest / build_index / build_structured / build_wiki / ask / evaluate
+eval/questions.yaml 測試題 15 題（10 種題型，附標準答案、條號、必含重點）
+docs/想一想.md     講義思考題草稿
 wiki/              綜合層主題頁面
 tests/             單元測試
 ```
@@ -114,10 +131,13 @@ python scripts/build_index.py    # 建向量／關鍵字索引與資料表（App
 | 實驗室生物安全規範（台灣） | 669 | 68,303 | 64 |
 | 實驗室生物安全指引（台灣） | 466 | 142,846 | 187 |
 | CBS 第三版 | 488 | 329,226 | 723 |
-| CBH | 844 | 784,580 | 1,139 |
-| NIH DRM 2.1 | 5,470 | 3,579,110 | 765 |
-| NIH DRM Desk Guide 1.0 | 160 | 158,600 | 1,169.5 |
-| **合計** | **8,097** | **5,062,665** | |
+| CBH | 814 | 778,987 | 1,141.5 |
+| NIH DRM 2.1 | 5,514 | 3,578,858 | 735 |
+| NIH DRM Desk Guide 1.0 | 158 | 158,521 | 1,168.5 |
+| **合計** | **8,109** | **5,056,741** | |
+
+每段前面另外加上「出處路徑」（例如「CBS＞3.2 Access＞3.2.15」）與表格讀出的「適用等級」，
+搜尋和交給 LLM 時都會看到；引用核對只比對原文。只有標題、沒有內文的目錄段落檢索時會略過。
 
 ## 檢索測試（不經過 LLM，只看檢索＋重排序）
 

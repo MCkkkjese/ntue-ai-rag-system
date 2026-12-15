@@ -16,8 +16,8 @@ LAYER_RAW = "raw"
 LAYER_STRUCTURED = "structured"
 LAYER_SYNTHESIS = "synthesis"
 
-_STRUCTURED = re.compile(r"全部|列出|清單|檢核|checklist|有哪些|幾項|比較.*數值|多少\s*(Pa|帕|次)", re.I)
-_SYNTHESIS = re.compile(r"整體|跨文件|各文件|差異|演變|從.*到.*階段|規劃.*流程", re.I)
+_STRUCTURED = re.compile(r"全部|列出|清單|檢核|checklist|有哪些|哪些要求|幾項|差多少|數值比|多少\s*(Pa|帕|次)", re.I)
+_SYNTHESIS = re.compile(r"整體|跨文件|各文件|各份文件|六份|所有文件|演變|從.*到.*階段|規劃.*流程|概述|總覽", re.I)
 
 DOC_ALIASES = {
     "tw_norm": ["規範"],
@@ -41,5 +41,8 @@ def mentioned_docs(question: str) -> list[str] | None:
     """問題有指名文件時，只在那幾份文件裡檢索。"""
     found = [d for d, names in DOC_ALIASES.items() if any(n.lower() in question.lower() for n in names)]
     if "drm_guide" in found and "drm" in found:
-        found.remove("drm")  # 「DRM Desk Guide」同時含 DRM 字樣，指的是 Desk Guide
+        # 「DRM Desk Guide」同時含 DRM 字樣：拿掉 Desk Guide 的字樣後還提到 DRM，才是兩份都要
+        rest = re.sub(r"(NIH\s+)?(DRM\s+)?Desk Guide", "", question, flags=re.I)
+        if "drm" not in rest.lower() and "design requirements manual" not in rest.lower():
+            found.remove("drm")
     return found or None

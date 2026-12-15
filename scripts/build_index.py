@@ -29,6 +29,8 @@ def main() -> None:
     targets = [c for c in chunks if c.applies] if args.annotated_only else chunks
     print(f"  更新 {len(targets):,} 段的向量")
     vector_store.build(targets)
+    if not args.annotated_only:
+        print(f"  刪除 {vector_store.remove_stale({c.chunk_id for c in chunks}):,} 段過時的向量")
     print("建立結構化層資料表 ...")
     init_db()
     print(f"寫入 {load_requirements():,} 條要求")

@@ -36,6 +36,14 @@ def rrf_merge(ranked_lists: dict[str, list[tuple[str, float]]], k: int) -> dict[
     return {cid: (s, sorted(found_by[cid])) for cid, s in fused.items()}
 
 
+def _heading_only(text: str) -> bool:
+    """只有一兩行標題、沒有句子的段落（例如 DRM 目錄裡的「6.6.3 Ventilation Rates in」）。"""
+    import re
+
+    t = re.sub(r"^\s*[\d.]+\s*", "", text.strip())   # 先拿掉開頭條號，條號裡的點不算句子
+    return len(t) < 80 and t.count("\n") <= 1 and not any(p in t for p in "。.；;：:")
+
+
 def retrieve(question: str, doc_ids: list[str] | None = None, llm: LLMConfig | None = None,
              queries: list[str] | None = None) -> list[Hit]:
     """queries：直接指定要搜的句子（例如評測時自備英文版），就不呼叫 LLM 翻譯。"""
@@ -62,6 +70,8 @@ def retrieve(question: str, doc_ids: list[str] | None = None, llm: LLMConfig | N
     per_doc: dict[str, int] = defaultdict(int)
     capped = []
     for h in hits:
+        if _heading_only(h.chunk.text):
+            continue  # 目錄頁只有標題、沒有內文，會把真正的條文擠出前幾名
         if per_doc[h.chunk.doc_id] < cfg["per_doc_cap"]:
             capped.append(h)
             per_doc[h.chunk.doc_id] += 1

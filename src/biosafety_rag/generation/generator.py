@@ -1,4 +1,4 @@
-"""步驟 5：生成。把前 5 段和問題交給 LLM，要求它只能根據這 5 段回答。"""
+"""步驟 5：生成。把證據段落和問題交給 LLM，要求它只能根據這些段落回答。"""
 from __future__ import annotations
 
 import json
@@ -19,8 +19,9 @@ def _extract_json(text: str) -> dict:
         return {"answer": text.strip(), "citations": []}
 
 
-def generate(question: str, hits: list[Hit], llm: LLMConfig | None = None) -> tuple[str, list[Citation]]:
-    raw = ask_text(build_prompt(question, hits), system=SYSTEM, llm=llm)
+def generate(question: str, hits: list[Hit], llm: LLMConfig | None = None,
+             notes: list[str] | None = None) -> tuple[str, list[Citation]]:
+    raw = ask_text(build_prompt(question, hits, notes), system=SYSTEM, llm=llm)
     data = _extract_json(raw)
     cites = [
         Citation(
