@@ -17,7 +17,11 @@ class ModelRefusal(RuntimeError):
 @lru_cache
 def _client():
     import anthropic
+    from dotenv import load_dotenv
 
+    from ..config import ROOT
+
+    load_dotenv(ROOT / ".env")     # 專案根目錄的 .env（不進版控）
     return anthropic.Anthropic()  # 讀 ANTHROPIC_API_KEY 或 `ant auth login` 的設定
 
 

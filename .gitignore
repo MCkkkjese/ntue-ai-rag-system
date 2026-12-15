@@ -1,14 +1,10 @@
-# 原始 PDF 太大（CBH 54MB、DRM 22MB），不進版控；放在 data/raw/ 即可
-data/raw/*
-!data/raw/.gitkeep
+# 虛擬環境：每台電腦自己建（python3 -m venv .venv && pip install -r requirements.txt）
+.venv/
+venv/
 
-# 產生出來的資料，可用 scripts 重建
-data/processed/*
-!data/processed/.gitkeep
-data/index/*
-!data/index/.gitkeep
-data/structured/*
-!data/structured/.gitkeep
+# 原始 PDF、切塊結果、索引、資料庫都進版控，clone 下來就能直接問答
+
+# 每次評測的輸出
 eval/results/*
 !eval/results/.gitkeep
 
@@ -18,8 +14,6 @@ eval/results/*
 # Python
 __pycache__/
 *.pyc
-.venv/
-venv/
 .pytest_cache/
 *.egg-info/
 

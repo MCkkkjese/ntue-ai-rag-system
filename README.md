@@ -16,7 +16,7 @@
 
 文件關係：台灣規範引用 CBS；Desk Guide 是 DRM 的說明手冊；CBH 是 CBS 的說明手冊（見 `config/documents.yaml`）。
 
-PDF 太大不進版控，請自行放到 `data/raw/`，檔名要和 `config/documents.yaml` 一致。
+原始 PDF 放在 `data/raw/`，檔名要和 `config/documents.yaml` 一致。引用裡的「頁碼」是 **PDF 檔案的第幾頁**（用 PDF 閱讀器跳頁用），不一定等於文件上印的頁碼。
 
 ## 設計重點（對應講義的觀察）
 
@@ -65,17 +65,31 @@ tests/             單元測試
 
 ## 使用方式
 
-```bash
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-ant auth login        # 或在 .env 設 ANTHROPIC_API_KEY
+切塊結果、向量索引、BM25 索引和資料庫都已經建好放在 `data/` 裡，**拿到資料夾後只要建虛擬環境就能直接問答**，不用重建索引。
 
-python scripts/ingest.py         # 解析＋切塊，印出統計表
-python scripts/build_index.py    # 建向量／關鍵字索引與資料表
+```bash
+# 1. 建虛擬環境並安裝套件（約 1.6GB，第一次執行會再下載約 4GB 的 embedding／reranker 模型）
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+# 2. 設定 Claude API 金鑰：複製 .env.example 成 .env 並填入 ANTHROPIC_API_KEY
+cp .env.example .env
+
+# 3. 發問
 python scripts/ask.py "BSL-3 前室的阻隔門需要互鎖嗎？"
 python scripts/evaluate.py       # 跑測試題
-pytest
+pytest                           # 單元測試
 ```
+
+只有改了切法或換了文件才需要重建：
+
+```bash
+python scripts/ingest.py         # 解析＋切塊，印出統計表（約 5 秒）
+python scripts/build_index.py    # 建向量／關鍵字索引與資料表（Apple M 系列約 17 分鐘）
+```
+
+> 繳交壓縮時可以不包含 `.venv/`（1.6GB，每台電腦要自己建）。
 
 ## 目前切塊結果
 
@@ -88,6 +102,19 @@ pytest
 | NIH DRM 2.1 | 5,470 | 3,579,110 | 765 |
 | NIH DRM Desk Guide 1.0 | 160 | 158,600 | 1,169.5 |
 | **合計** | **8,097** | **5,062,665** | |
+
+## 檢索測試（不經過 LLM，只看檢索＋重排序）
+
+| 問題 | 最相關的段落 | 重排序分數 | 判斷 |
+|------|-------------|-----------:|------|
+| BSL-3 前室的阻隔門需要互鎖嗎？ | 台灣規範 2.12／3.3.12 | 0.999 | 回答 |
+| 生物安全櫃多久要驗證一次？ | 台灣規範 5.1.5（每年檢測 BSC） | 0.975 | 回答 |
+| CBS 3.2.15 規定什麼？ | CBS 3.2.15 | 0.649 | 回答 |
+| DRM 對 BSL-3 排氣 HEPA 的要求 | DRM 6.6.18 | 0.991 | 回答 |
+| 本校 2025 年的實驗室預算是多少？ | — | 0.003 | 拒答 ✓ |
+| 今天台北天氣如何？ | — | 0.005 | 拒答 ✓ |
+
+拒答門檻 0.30，相關與不相關的分數差距很大。
 
 ## 待辦
 

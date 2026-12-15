@@ -18,9 +18,8 @@ def rerank(question: str, hits: list[Hit], top_n: int | None = None) -> list[Hit
     top_n = top_n or settings()["rerank"]["top_n"]
     if not hits:
         return []
-    scores = _model().predict([(question, h.chunk.text) for h in hits], activation_fn=None)
-    import math
-
+    # bge-reranker 預設輸出已經是 0~1 的相關機率，直接拿來設拒答門檻
+    scores = _model().predict([(question, h.chunk.text) for h in hits])
     for h, s in zip(hits, scores):
-        h.score = 1 / (1 + math.exp(-float(s)))  # 轉成 0~1，方便設拒答門檻
+        h.score = float(s)
     return sorted(hits, key=lambda h: h.score, reverse=True)[:top_n]
