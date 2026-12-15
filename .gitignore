@@ -11,6 +11,9 @@ eval/results/*
 # 金鑰
 .env
 
+# 網頁對話紀錄（個人資料，只存在本機）
+data/chats/
+
 # Python
 __pycache__/
 *.pyc

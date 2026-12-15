@@ -22,6 +22,7 @@ from biosafety_rag.config import doc_meta, documents, settings  # noqa: E402
 from biosafety_rag.generation.llm import (  # noqa: E402
     PROVIDERS, LLMAuthError, LLMConfig, LLMConnectionError, LLMError, LLMRateLimitError, list_models,
 )
+from biosafety_rag import chat_store  # noqa: E402
 from biosafety_rag.models import Answer  # noqa: E402
 
 st.set_page_config(page_title="生物安全法規問答", page_icon="🧪")
@@ -138,7 +139,82 @@ def fetch_models(provider: str, api_key: str) -> list[str]:
 env = saved()
 
 
+# ── 使用教學（每次打開網頁會跳出一次）──────────────────────
+@st.dialog("📖 使用教學", width="large")
+def guide() -> None:
+    st.markdown("""
+**這是什麼：** 高防護實驗室（BSL-3 等）的法規問答。回答只根據六份文件
+（台灣規範／指引、加拿大 CBS／CBH、美國 NIH DRM／Desk Guide），每句都附出處。
+
+**開始使用**
+1. 左側 **設定** 選模型供應商（Claude／Gemini／GPT），貼上 API 金鑰，再挑模型。
+   勾「在這台電腦記住金鑰」下次就不用再填。
+2. 在下方輸入框打問題，或點畫面上的範例問題。
+
+**怎麼看回答**
+- 內文的 **[1]、[2]** 是出處；點下面的引用可以看到 **PDF 原頁，引文標成黃色**。
+- 回答下方灰字說明這題走了哪一層：📄 原文層、🗂️ 結構化層（資料庫）、🧭 綜合層（Wiki）。
+- 「檢索到的原文」可以展開，看系統根據哪些段落回答。
+- 找不到依據時會回覆 **「查無依據」** 並說明原因，不會自己編。
+
+**好問的問題**
+- 查某一條：「CBS 3.2.15 規定什麼？」
+- 查數值：「DRM 規定 BSL-3 每小時至少換氣幾次？」
+- 比較：「台灣規範和 CBS 對生物安全櫃的驗證頻率有什麼不同？」
+- 全部列出：「列出台灣規範中所有跟正壓防護衣有關的要求」
+
+**其他功能**
+- 左側 **＋ 新對話** 開始新的對話；**對話紀錄** 點一下就能回到以前的對話（只存在這台電腦）。
+- 左側切到 **📚 Wiki 主題頁** 可以看各主題的跨文件整理。
+- 這份教學隨時可以從左側「📖 使用教學」再打開。
+
+> ⚠️ 本系統是課程專題，回答僅供參考；實際作業請以主管機關公告的最新版本為準。
+""")
+    if st.button("開始使用", type="primary", width="stretch"):
+        st.rerun()
+
+
+if "guide_shown" not in st.session_state:
+    st.session_state.guide_shown = True
+    guide()
+
+if "chat_id" not in st.session_state:
+    st.session_state.chat_id = chat_store.new_id()
+    st.session_state.messages = []
+
+
+def open_chat(chat_id: str | None) -> None:
+    """切換到某段對話；None 表示開新對話。"""
+    st.session_state.chat_id = chat_id or chat_store.new_id()
+    st.session_state.messages = chat_store.load(chat_id) if chat_id else []
+    st.session_state.pop("pending", None)
+
+
+def delete_chat(chat_id: str) -> None:
+    chat_store.delete(chat_id)
+    if chat_id == st.session_state.chat_id:
+        open_chat(None)
+
+
 with st.sidebar:
+    c1, c2 = st.columns([3, 2])
+    c1.button("新對話", icon=":material/add:", type="primary", width="stretch", on_click=open_chat, args=(None,))
+    if c2.button("教學", icon=":material/menu_book:", width="stretch", help="使用教學"):
+        guide()
+
+    chats = chat_store.list_chats()
+    with st.expander(f"🕘 對話紀錄（{len(chats)}）", expanded=True):
+        if not chats:
+            st.caption("還沒有對話紀錄。")
+        for ch in chats[:30]:
+            here = ch["id"] == st.session_state.chat_id
+            a, b = st.columns([5, 1], vertical_alignment="center")
+            a.button(("▶ " if here else "") + ch["title"], key=f"open_{ch['id']}", width="stretch",
+                     type="secondary", disabled=here, on_click=open_chat, args=(ch["id"],))
+            b.button(":material/delete:", key=f"del_{ch['id']}", help="刪除這段對話", type="tertiary",
+                     on_click=delete_chat, args=(ch["id"],))
+
+    st.divider()
     st.header("設定")
     providers = list(PROVIDERS)
     provider = st.selectbox(
@@ -202,9 +278,6 @@ with st.sidebar:
         remember(f"RAG_MODEL_{provider.upper()}", None)
         st.caption("已從這台電腦刪除這把金鑰。")
 
-    if st.button("清除對話", width="stretch"):
-        st.session_state.messages = []
-
     mode = st.radio("頁面", ["💬 問答", "📚 Wiki 主題頁"], horizontal=True, label_visibility="collapsed")
 
     st.divider()
@@ -233,9 +306,6 @@ if mode.startswith("📚"):
 
 # ── 對話區 ───────────────────────────────────────────
 st.title("🧪 高防護實驗室法規問答")
-
-if "messages" not in st.session_state:
-    st.session_state.messages = []
 
 answer_fn = load_pipeline()
 
@@ -293,3 +363,5 @@ if question and ready:
             msg["error"] = f"模型呼叫失敗：{e}"
         show_message(msg)
         st.session_state.messages.append(msg)
+    chat_store.save(st.session_state.chat_id, st.session_state.messages)
+    st.rerun()   # 讓側邊欄的對話紀錄馬上出現這段對話
