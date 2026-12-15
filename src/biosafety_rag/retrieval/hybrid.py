@@ -36,13 +36,17 @@ def rrf_merge(ranked_lists: dict[str, list[tuple[str, float]]], k: int) -> dict[
     return {cid: (s, sorted(found_by[cid])) for cid, s in fused.items()}
 
 
-def retrieve(question: str, doc_ids: list[str] | None = None, llm: LLMConfig | None = None) -> list[Hit]:
+def retrieve(question: str, doc_ids: list[str] | None = None, llm: LLMConfig | None = None,
+             queries: list[str] | None = None) -> list[Hit]:
+    """queries：直接指定要搜的句子（例如評測時自備英文版），就不呼叫 LLM 翻譯。"""
     cfg = settings()["retrieval"]
     weights = documents()["authority_weight"]
     chunks = _chunk_map()
 
     lists: dict[str, list[tuple[str, float]]] = {}
-    for i, q in enumerate(expand_query(question, llm) if cfg["translate_query"] else [question]):
+    if queries is None:
+        queries = expand_query(question, llm) if cfg["translate_query"] else [question]
+    for i, q in enumerate(queries):
         lists[f"bm25:{i}"] = keyword_index.search(q, cfg["keyword_top_k"], doc_ids)
         lists[f"vector:{i}"] = vector_store.search(q, cfg["vector_top_k"], doc_ids)
 

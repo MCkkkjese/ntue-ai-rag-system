@@ -93,7 +93,8 @@ cp .env.example .env
 python scripts/ask.py "BSL-3 前室的阻隔門需要互鎖嗎？"                       # 預設供應商（settings.yaml）
 python scripts/ask.py --provider google "生物安全櫃多久要驗證一次？"            # 用 Gemini
 python scripts/ask.py --provider openai --model gpt-5 "CBS 3.2.15 規定什麼？"  # 用 OpenAI
-python scripts/evaluate.py       # 跑測試題
+python scripts/evaluate.py       # 跑測試題（只測檢索，不花 API 額度）
+python scripts/evaluate.py --full --provider google --model gemini-3.5-flash-lite  # 完整流程
 pytest                           # 單元測試
 ```
 

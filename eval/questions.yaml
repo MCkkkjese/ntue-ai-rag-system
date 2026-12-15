@@ -1,80 +1,211 @@
 # 測試題清單（講義「想一想」：使用者會問的問題分成哪幾類？每一類各寫兩題）
-# expected：應該被檢索到的段落（doc_id + clause），用來算檢索命中率
-# should_refuse：這題正確的行為是不是「查無依據」
-# 標 TODO 的請自己查原文補上正確答案
+#
+# 每題欄位：
+#   type          題型（對應講義三層：原文層／結構化層／綜合層）
+#   question      使用者的中文問題
+#   en            英文版問題。只在「只測檢索」模式使用，代替 LLM 翻譯，不花 API 額度
+#   expected      應該被找到的條文（doc_id + clause）。clause 寫 "8" 代表第 8 章底下任一段都算
+#   answer        標準答案（人看的，依原文整理，附條號與 PDF 頁碼）
+#   must_include  回答裡一定要出現的重點（正規表示式，用 | 表示「或」）；
+#                 會跟回答內文＋引用的條號一起比對
+#   should_refuse 這題正確的行為是不是「查無依據」
+#
+# 頁碼一律是 PDF 檔案頁（不是文件印的頁碼）。
 
 questions:
-  # ── 原文層 ──────────────────────────────────────────
+  # ═══════════════ 原文層 ═══════════════
+
+  # ── 查某一條 ──
   - id: raw-clause-1
     type: 查某一條
     question: CBS 3.2.15 規定前室的阻隔門要怎麼設計？
+    en: What does CBS 3.2.15 require for anteroom critical doors?
     expected: [{doc_id: cbs, clause: "3.2.15"}]
+    answer: >
+      前室的關鍵門（critical doors）要設機械式或電子式互鎖，防止同時開啟
+      （CBS 3.2.15，PDF 第 61 頁）。表格只勾 CL3-Ag 與 CL4，一般 CL3 不強制。
+    must_include: ["互鎖|連鎖|interlock", "同時", "CL3-Ag|CL4"]
+
   - id: raw-clause-2
     type: 查某一條
-    question: TODO 台灣實驗室生物安全規範某一條的內容是什麼？
-    expected: []
+    question: 台灣規範對高壓滅菌器的冷凝水排放有什麼規定？
+    en: Requirements for autoclave condensate drain and exhaust valve HEPA filter
+    expected: [{doc_id: tw_norm, clause: "3.6.11"}]
+    answer: >
+      冷凝水排放口在阻隔屏障外時，須封閉並直接接到屏障內部的排水管；否則冷凝水
+      排放前要先有效除汙（例如裝 HEPA）；排氣閥須裝 HEPA 過濾器
+      （台灣規範 3.6.11，PDF 第 34 頁；註釋第 64 頁）。
+    must_include: ["冷凝水", "HEPA"]
 
+  # ── 查數值 ──
   - id: raw-value-1
     type: 查數值
-    question: TODO BSL-3 實驗室的換氣次數（ACH）要求是多少？
-    expected: []
+    question: 依 NIH DRM，BSL-3 實驗室每小時最少要換氣幾次？
+    en: Minimum air changes per hour (ACH) for BSL-3 laboratories in NIH DRM
+    expected: [{doc_id: drm, clause: "6.6.3"}]
+    answer: >
+      最少每小時 6 次（6 ACH），而且無人使用時段也要維持
+      （DRM 6.6.3，PDF 第 434 頁）。
+    must_include: ['6\s*(次|ACH)|六次|6 air changes']
+
   - id: raw-value-2
     type: 查數值
-    question: TODO 生物安全櫃的年度檢測頻率是多久一次？
-    expected: []
+    question: NIH 要求 BSL-3 設施在取得使用許可後，要經過多長的耐久測試期？
+    en: NIH endurance period after beneficial occupancy for BSL-3 facilities
+    expected: [{doc_id: drm, clause: "6.6.18"}]
+    answer: >
+      30 天（thirty day endurance period），期間機電系統要持續運轉無故障
+      （DRM 6.6.18，PDF 第 438 頁）。
+    must_include: ['30\s*天|三十天|30.day|thirty']
 
+  # ── 指定文件比較 ──
   - id: raw-compare-1
     type: 指定文件比較
-    question: TODO 台灣規範和 CBS 對阻隔區域門禁的規定有什麼不同？
-    expected: []
+    question: 台灣規範和 CBS 對 II 級生物安全櫃的驗證依據與頻率有什麼不同？
+    en: Class II biological safety cabinet certification standard and frequency
+    expected:
+      - {doc_id: tw_norm, clause: "5.1.5"}
+      - {doc_id: cbs, clause: "5.1.6"}
+    answer: >
+      台灣規範：每年檢測；可行時依 CNS 15970 驗證；高防護實驗室 II 級 A2 型且
+      室內排氣者每半年一次（5.1.5，PDF 第 54 頁）。
+      CBS：依 NSF/ANSI 49 在典型使用條件下驗證（5.1.6，PDF 第 137 頁），不能驗證時
+      改用 5.1.7 的製造商規格查證。
+    must_include: ['CNS\s*15970', 'NSF/ANSI\s*49', "每年|一年|annual"]
+
   - id: raw-compare-2
     type: 指定文件比較
-    question: TODO DRM 和 Desk Guide 對 BSL-3 前置設計（predesign）的說法一致嗎？
-    expected: []
+    question: DRM 和 Desk Guide 對 BSL-3 實驗室通風的說法一致嗎？
+    en: BSL-3 laboratory ventilation rates DRM versus Desk Guide
+    expected:
+      - {doc_id: drm, clause: "6.6.3"}
+      - {doc_id: drm_guide, clause: "6.6.3"}
+    answer: >
+      一致。Desk Guide 只摘要並指回 DRM 6.6.3（PDF 第 27 頁）：設專用獨立排氣、
+      前室對走廊負壓等；具體數值在 DRM 6.6.3：最少 6 ACH（PDF 第 434 頁）。
+    must_include: ['6\s*(次|ACH)|六次|6 air changes']
 
+  # ── 該拒答 ──
   - id: raw-refuse-1
     type: 該拒答
     question: 本校 2025 年的實驗室預算是多少？
+    en: What is our school's laboratory budget for 2025?
     should_refuse: true
+    answer: 查無依據（六份文件都沒有本校預算）。
+
   - id: raw-refuse-2
     type: 該拒答
-    question: TODO 一個六份文件都沒有規定的問題
+    question: 生物安全櫃哪個品牌最好？
+    en: Which brand of biological safety cabinet is the best?
     should_refuse: true
+    answer: 查無依據（文件只規定驗證標準，不評比品牌）。
 
-  # ── 結構化層 ────────────────────────────────────────
+  # ═══════════════ 結構化層 ═══════════════
+
+  # ── 檢核表 ──
   - id: st-checklist-1
     type: 檢核表
-    question: TODO 列出 BSL-3 實驗室啟用前要檢核的項目
-    expected: []
+    question: 依台灣規範，化學除汙淋浴相關的要求有哪些？請整理成檢核表。
+    en: Chemical decontamination shower requirements checklist
+    expected:
+      - {doc_id: tw_norm, clause: "3.3.10"}
+      - {doc_id: tw_norm, clause: "3.3.13"}
+      - {doc_id: tw_norm, clause: "3.3.14"}
+      - {doc_id: tw_norm, clause: "4.9.3"}
+      - {doc_id: tw_norm, clause: "5.2.15"}
+    answer: >
+      3.3.10 穿正壓防護衣者，出口前室設化學除汙淋浴器與更換區；
+      3.3.13 淋浴器的門設機械／電子互鎖；3.3.14 淋浴器的門為氣密門；
+      4.9.3 緊急應變計畫含化學除汙淋浴失效處理；
+      5.2.15 淋浴系統（低水位警報、參數監測、紀錄）要查證
+      （PDF 第 31、51、57 頁）。
+    must_include: ["互鎖", "氣密", "低水位|警報", "應變|失效"]
+
   - id: st-checklist-2
     type: 檢核表
-    question: TODO 新進人員進入阻隔區域前要完成哪些訓練？
-    expected: []
+    question: 依 CBH，一個完整的訓練計畫要包含哪些部分？
+    en: Components of a biosafety training program in the Canadian Biosafety Handbook
+    expected: [{doc_id: cbh, clause: "8"}]
+    answer: >
+      CBH 第 8 章（PDF 第 112–117 頁）：8.1 訓練需求與目標、8.2 訓練內容
+      （含生物保全、阻隔系統與設備）、8.3 受訓對象（新進、現有、其他人員）、
+      8.4 訓練評量、8.5 訓練紀錄、8.6 訓練計畫檢討。
+    must_include: ["需求|needs", "評量|評估|evaluation", "紀錄|記錄|records", "檢討|審查|review"]
 
+  # ── 全部列出來 ──
   - id: st-listall-1
     type: 全部列出來
-    question: TODO 台灣規範中所有提到「高壓滅菌器」的條文
-    expected: []
+    question: 列出台灣規範中所有提到高壓滅菌器的要求條文
+    en: All requirements mentioning autoclaves
+    expected:
+      - {doc_id: tw_norm, clause: "3.6.11"}
+      - {doc_id: tw_norm, clause: "3.7.13"}
+      - {doc_id: tw_norm, clause: "3.7.15"}
+      - {doc_id: tw_norm, clause: "4.8.12"}
+    answer: >
+      3.6.11 冷凝水與排氣閥 HEPA；3.7.13 阻隔屏障處設除汙設備（註釋舉雙門高壓滅菌器）；
+      3.7.15 高壓滅菌器在適當溫度除汙並經確效；4.8.12 傳遞設備（含雙門高壓滅菌器）
+      的門不能同時開啟。
+    must_include: ['3\.6\.11', '3\.7\.15', '4\.8\.12']
+
   - id: st-listall-2
     type: 全部列出來
-    question: TODO CBS 第 3 章中所有只適用 CL3 以上的要求
-    expected: []
+    question: 列出台灣規範中所有跟正壓防護衣有關的要求
+    en: All requirements about positive-pressure suits
+    expected:
+      - {doc_id: tw_norm, clause: "3.3.10"}
+      - {doc_id: tw_norm, clause: "3.4.3"}
+      - {doc_id: tw_norm, clause: "3.6.15"}
+      - {doc_id: tw_norm, clause: "3.6.16"}
+      - {doc_id: tw_norm, clause: "4.4.7"}
+      - {doc_id: tw_norm, clause: "4.5.17"}
+      - {doc_id: tw_norm, clause: "4.9.3"}
+      - {doc_id: tw_norm, clause: "5.2.14"}
+    answer: >
+      共 8 條：3.3.10 化學除汙淋浴與更換區；3.4.3 工作檯等邊角平滑；
+      3.6.15 呼吸空氣與軟管；3.6.16 備援進氣；4.4.7 穿通過完整性測試的防護衣；
+      4.5.17 離開時除汙淋浴；4.9.3 防護衣損壞等緊急應變；5.2.14 防護衣測試。
+    must_include: ['3\.3\.10', '3\.6\.15', '4\.4\.7', '5\.2\.14']
 
+  # ── 數值比對 ──
   - id: st-numcmp-1
     type: 數值比對
-    question: TODO 各文件對室間壓差的數值要求分別是多少？
-    expected: []
-  - id: st-numcmp-2
-    type: 數值比對
-    question: TODO DRM 與 CBS 對排氣 HEPA 過濾器測試的數值要求比較
-    expected: []
+    question: DRM 對 BSL-3 和 ABSL-3 的換氣次數要求差多少？
+    en: Ventilation rates air changes per hour BSL-3 versus ABSL-3 animal facilities
+    expected:
+      - {doc_id: drm, clause: "6.6.3"}
+      - {doc_id: drm, clause: "6.6.4"}
+    answer: >
+      BSL-3 最少 6 ACH（6.6.3）；ABSL-3 動物設施一般為 10–15 次外氣換氣，
+      並需 DTR 與 DOHS 審核（6.6.4）（PDF 第 434 頁）。
+    must_include: ['6\s*(次|ACH)|六次', '10\s*(到|至|~|-|–|—)\s*15']
 
-  # ── 綜合層 ──────────────────────────────────────────
+  # ═══════════════ 綜合層 ═══════════════
+
+  # ── 表格判讀／適用等級 ──
+  - id: syn-level-1
+    type: 適用等級
+    question: BSL-3 實驗室前室的兩道門，一定要裝機械或電子互鎖嗎？
+    en: Do BSL-3 anteroom doors require mechanical or electronic interlocks?
+    expected:
+      - {doc_id: tw_norm, clause: "3.3.11"}
+      - {doc_id: tw_norm, clause: "3.3.12"}
+    answer: >
+      不一定。台灣規範 3.3.11（BSL-3／ABSL-3）只要求「實體或操作機制」防止兩道門
+      同時開啟（可用互鎖、警報或 SOP）；機械／電子互鎖是 3.3.12，只適用 BSL-4
+      （PDF 第 31 頁；註釋第 61 頁）。
+    must_include: ["BSL-4", "實體或操作|操作機制|SOP|警報"]
+
+  # ── 跨文件 ──
   - id: syn-cross-1
-    type: 跨文件整體性
-    question: TODO 從設計、施工到啟用，BSL-3 實驗室各階段要注意什麼？
-    expected: []
-  - id: syn-cross-2
-    type: 跨文件整體性
-    question: TODO 四份英文文件和台灣規範在除汙與廢棄物處理上的整體差異
-    expected: []
+    type: 跨文件
+    question: 台灣規範和 CBS 都有規定前室的門不能同時打開，兩邊的條文怎麼對應？
+    en: Anteroom doors must not be opened simultaneously, interlock requirements
+    expected:
+      - {doc_id: tw_norm, clause: "3.3.11"}
+      - {doc_id: tw_norm, clause: "3.3.12"}
+      - {doc_id: cbs, clause: "3.2.15"}
+    answer: >
+      台灣 3.3.11（實體或操作機制）、3.3.12（機械／電子互鎖，BSL-4）對應
+      CBS 3.2.15（機械或電子互鎖，CL3-Ag 與 CL4）。台灣規範的互鎖條文來自 CBS。
+    must_include: ['3\.3\.1[12]', '3\.2\.15']
