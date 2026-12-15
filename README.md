@@ -102,7 +102,7 @@ pytest                           # 單元測試
 
 ```bash
 python scripts/ingest.py         # 解析＋切塊，印出統計表（約 5 秒）
-python scripts/build_index.py    # 加 --annotated-only 只更新有適用等級／圖提示的段落    # 建向量／關鍵字索引與資料表（Apple M 系列約 17 分鐘）
+python scripts/build_index.py    # 建向量／關鍵字索引與資料表（Apple M 系列約 17 分鐘；加 --annotated-only 只更新有適用等級／圖提示的段落，約 1 分鐘）
 ```
 
 > 繳交壓縮時可以不包含 `.venv/`（1.6GB，每台電腦要自己建）。
